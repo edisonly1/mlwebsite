@@ -1,0 +1,47 @@
+/* People page: a left-aligned grid of names (see /people/index.md) */
+.people-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px 32px;
+  margin: 24px 0;
+  text-align: left;
+}
+
+.portrait-wrapper {
+  display: contents;
+}
+
+.portrait {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.portrait[href]:hover .portrait-name {
+  color: var(--primary);
+}
+
+.portrait-name {
+  font-family: var(--heading);
+  font-weight: var(--semi-bold);
+  transition: color var(--transition);
+}
+
+.portrait-description,
+.portrait-affiliation {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+/* next to blog post authors: name only */
+.portrait[data-style=tiny] {
+  display: inline-flex;
+}
+.portrait[data-style=tiny] .portrait-description,
+.portrait[data-style=tiny] .portrait-affiliation {
+  display: none;
+}
+
+/*# sourceMappingURL=portrait.css.map */

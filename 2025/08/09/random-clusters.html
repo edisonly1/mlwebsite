@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!--
+  put your analytics (e.g. Google Analytics) tracking code here
+-->
+
+  <!--
+  put your search engine verification (e.g. Google Search Console) tag here
+-->
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>The Two Dots That Stayed Together</title>
+
+<link rel="icon" href="/mlwebsite/images/icon.png">
+
+<meta name="title" content="The Two Dots That Stayed Together">
+<meta name="description" content="At first glance, it appears to be a map of several little islands, which is about the last thing you’d expect to get from plotting 500 rows of random numbers.">
+
+<meta property="og:title" content="The Two Dots That Stayed Together">
+
+<meta property="og:description" content="At first glance, it appears to be a map of several little islands, which is about the last thing you’d expect to get from plotting 500 rows of random numbers.">
+<meta property="og:url" content="https://edisonly1.github.io/mlwebsite/2025/08/09/random-clusters.html">
+<meta property="og:image" content="">
+<meta property="og:locale" content="en_US">
+
+<meta property="twitter:title" content="The Two Dots That Stayed Together">
+<meta property="twitter:description" content="At first glance, it appears to be a map of several little islands, which is about the last thing you’d expect to get from plotting 500 rows of random numbers.">
+<meta property="twitter:url" content="https://edisonly1.github.io/mlwebsite/2025/08/09/random-clusters.html">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:image" content="">
+
+
+  <meta name="author" content="Neel Marripalapu">
+  <meta property="og:type" content="article">
+  <meta property="og:updated_time" content="2025-08-09T00:00:00-04:00">
+  <meta property="article:published_time" content="2025-08-09T00:00:00-04:00">
+  <meta property="article:modified_time" content="2025-08-09T00:00:00-04:00">
+  <meta name="revised" content="2025-08-09T00:00:00-04:00">
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "BlogPosting",
+      "author": { "@type": "Person", "name": "Neel Marripalapu" },
+      "datePublished": "2025-08-09T00:00:00-04:00",
+      "dateModified": "2025-08-09T00:00:00-04:00",
+    
+    "name": "The Two Dots That Stayed Together",
+    "description": "At first glance, it appears to be a map of several little islands, which is about the last thing you’d expect to get from plotting 500 rows of random numbers.",
+    "headline": "The Two Dots That Stayed Together",
+    "publisher": {
+      "@type": "Organization",
+      "logo": { "@type": "ImageObject", "url": "/mlwebsite/images/icon.png" }
+    },
+    "url": "https://edisonly1.github.io/mlwebsite/2025/08/09/random-clusters.html"
+  }
+</script>
+
+<link rel="alternate" type="application/rss+xml" href="https://edisonly1.github.io/mlwebsite/feed.xml">
+
+  <!-- Google Fonts -->
+<!-- automatically get url from fonts used in theme file -->
+
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?display=swap&&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Literata:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600" rel="stylesheet">
+
+<!-- Font Awesome icons (load asynchronously due to size) -->
+
+<link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
+<noscript>
+  <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
+</noscript>
+
+  <!-- third party styles -->
+<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
+<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
+
+<!-- include all sass in styles folder -->
+
+
+  
+    <link href="/mlwebsite/_styles/-theme.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/alert.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/all.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/anchor.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/article.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/background.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/body.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/bold.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/button.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/card.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/checkbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/citation.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/code.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/cols.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/dark-toggle.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/details.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/feature.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/figure.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/float.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/font.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/footer.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/form.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/grid.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/header.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/heading.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/highlight.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/home.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/icon.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/image.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/link.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/list.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/main.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/member-interests.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/news.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/paragraph.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/portrait.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-excerpt.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-nav.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/project.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/publication.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/quote.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/rule.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-box.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/section.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/table.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tags.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/textbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tooltip.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/util.css" rel="stylesheet">
+  
+
+
+<!-- include all css in styles folder -->
+
+
+
+  <!-- third party scripts -->
+<script src="https://unpkg.com/@popperjs/core@2" defer></script>
+<script src="https://unpkg.com/tippy.js@6" defer></script>
+<script src="https://unpkg.com/mark.js@8" defer></script>
+
+<!-- include all js in scripts folder -->
+
+
+  <script src="/mlwebsite/_scripts/anchors.js"></script>
+
+  <script src="/mlwebsite/_scripts/article.js"></script>
+
+  <script src="/mlwebsite/_scripts/dark-mode.js"></script>
+
+  <script src="/mlwebsite/_scripts/fetch-tags.js"></script>
+
+  <script src="/mlwebsite/_scripts/search.js"></script>
+
+  <script src="/mlwebsite/_scripts/site-search.js"></script>
+
+  <script src="/mlwebsite/_scripts/table-wrap.js"></script>
+
+  <script src="/mlwebsite/_scripts/tooltip.js"></script>
+
+
+</head>
+
+  <body>
+    
+
+
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('')" data-no-home>
+  
+
+  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
+
+  <nav>
+    
+    
+    
+    
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/" data-tooltip="Home">
+          Home
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/blog/" data-tooltip="Technical articles, research notes and paper discussions" aria-current="page">
+          Blog
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/people/" data-tooltip="Members, affiliations and research interests">
+          People
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/join/" data-tooltip="How to get involved">
+          Join Us
+        </a>
+      
+    
+  </nav>
+</header>
+
+    <main>
+      <!--
+  modify main content of page:
+  - add section breaks
+  - attach section properties
+  - filter out blank sections
+-->
+
+
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="1">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size>1</size>
+-->
+
+
+<h1 class="center">The Two Dots That Stayed Together</h1>
+
+<div class="post-info">
+  
+    
+    
+      
+      
+        
+
+
+
+
+
+<div class="portrait-wrapper">
+  <a href="/mlwebsite/members/neel-marripalapu.html" class="portrait" data-style="tiny" aria-label="Neel Marripalapu">
+    
+      <span class="portrait-name">
+        Neel Marripalapu
+      </span>
+    
+
+    
+      <span class="portrait-description">
+        Undergraduate Student
+      </span>
+    
+
+    
+      <span class="portrait-affiliation">
+        University of Texas at Dallas
+      </span>
+    
+  </a>
+</div>
+
+      
+    
+  
+
+  
+  
+
+  
+    <span data-tooltip="Originally published on">
+      <i class="icon fa-regular fa-calendar"></i>
+      <span>August 09, 2025</span>
+    </span>
+  
+
+  
+</div>
+
+
+  
+
+
+  <div class="tags">
+    
+      <a href='/mlwebsite/blog?search="tag:%20independent-notes"' class="tag" data-tooltip='Show items with the tag "independent-notes"'>
+        independent-notes
+      </a>
+    
+      <a href='/mlwebsite/blog?search="tag:%20visual-experiment"' class="tag" data-tooltip='Show items with the tag "visual-experiment"'>
+        visual-experiment
+      </a>
+    
+  </div>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<section class="mlnote">
+<div class="copy">
+<p>At first glance, it appears to be a map of several little islands, a few of them close enough together that you could argue about where to draw the boundaries. We made it by plotting 500 rows of random numbers. The map on the right is what we got when we changed one setting and plotted them again.</p>
+<figure><div class="snap"><img src="/mlwebsite/images/blog/neighbors.png" alt="Two maps of blue points. In A, many points appear in little knots. B looks more evenly filled."></div>
+<figcaption>Both maps started with the same 500 rows of random numbers. The only change here is the perplexity setting, from 5 on the left to 50 on the right.</figcaption></figure>
+<p>For each of those 500 points we drew 100 numbers at random. To plot a point on your screen we need to get that list down to two numbers, and the program we used, t-SNE, tries to do this in a way that keeps neighbors together. The setting marked “perplexity” gives it a rough idea of how many neighbors to consider.</p>
+<p>A classic pitfall with a map like this is to start naming the islands. If the dots were songs you might be halfway through assigning genres by now. Let’s see how well the map does at recommending a second song to go with the first.</p>
+<h3>Following one dot across twenty maps</h3>
+<p>Another natural question is whether you get the same neighbors if you run the program again. Click “Try row 190” and switch between the two starting positions. On both maps 190 ends up closest to 229.</p>
+<figure><div class="experiment">
+<div class="heading">Follow a point across runs</div>
+<div class="tools">
+<label>Row<input id="row" type="number" min="0" max="499" step="1" value="0"></label><label>Perplexity<select id="perplexity"><option>5</option>
+<option>50</option></select></label><label>Seed<select id="seed"><option>42</option>
+<option>43</option></select></label><button id="example" type="button">Try row 190</button><button id="anotherpair" type="button">Try row 421</button>
+</div>
+<div class="plots">
+<div>
+<strong>The full map</strong><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 330 330" class="global" id="all" role="img" aria-label="All 500 observations, with the selected point circled"><circle cx="252.04" cy="191.23" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="177.30" cy="166.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="139.08" cy="150.15" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="254.17" cy="136.62" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="176.82" cy="46.05" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="143.47" cy="277.51" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="238.91" cy="160.67" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="73.89" cy="135.78" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="197.39" cy="87.79" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="155.48" cy="258.41" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="251.33" cy="245.48" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="132.66" cy="79.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="147.81" cy="264.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="101.82" cy="37.47" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="232.94" cy="30.25" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="71.62" cy="172.44" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="228.47" cy="260.72" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="210.14" cy="95.52" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="196.00" cy="213.47" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="238.73" cy="220.74" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="148.88" cy="179.62" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="146.97" cy="271.11" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="211.25" cy="286.70" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="125.25" cy="158.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="275.64" cy="66.95" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="209.23" cy="124.59" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="117.09" cy="54.19" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="172.85" cy="189.75" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="245.43" cy="219.06" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="182.92" cy="104.86" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="66.69" cy="276.15" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="272.86" cy="211.19" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="162.58" cy="126.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="145.86" cy="139.53" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="137.61" cy="109.85" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="177.60" cy="44.12" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="71.35" cy="75.81" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="219.37" cy="194.81" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="21.58" cy="161.17" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="306.47" cy="193.37" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="193.76" cy="123.20" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="204.18" cy="282.98" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="93.10" cy="108.09" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="123.53" cy="121.42" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="133.97" cy="74.98" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="153.28" cy="174.15" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="42.26" cy="188.84" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="153.21" cy="271.01" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="157.07" cy="213.42" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="105.92" cy="153.82" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="118.53" cy="190.24" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="158.83" cy="152.98" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="250.20" cy="136.72" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="251.34" cy="207.43" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="185.62" cy="217.05" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="207.28" cy="151.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="292.73" cy="142.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="90.50" cy="207.39" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="49.36" cy="84.80" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="127.16" cy="216.33" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="129.55" cy="127.69" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="131.98" cy="94.97" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="134.01" cy="54.70" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="124.91" cy="196.16" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="127.55" cy="75.17" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="153.09" cy="131.49" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="51.96" cy="93.46" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="124.90" cy="139.96" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="120.78" cy="139.01" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="143.85" cy="87.25" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="135.60" cy="144.92" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="59.61" cy="154.93" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="275.24" cy="165.94" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="282.34" cy="204.09" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="78.18" cy="111.09" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="191.62" cy="277.42" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="183.17" cy="150.53" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="162.33" cy="304.52" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="182.79" cy="74.26" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="178.80" cy="103.41" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="184.33" cy="83.90" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="57.94" cy="93.53" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="184.26" cy="222.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="229.48" cy="171.86" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="105.73" cy="112.24" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="126.78" cy="150.14" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="159.45" cy="106.47" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="144.14" cy="130.79" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="191.51" cy="215.27" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="90.19" cy="258.14" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="237.24" cy="234.72" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="230.30" cy="123.19" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="146.84" cy="246.77" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="168.48" cy="89.32" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="244.37" cy="164.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="80.88" cy="209.80" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="82.45" cy="207.65" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="250.99" cy="101.09" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="237.65" cy="111.99" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="245.43" cy="105.16" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="156.93" cy="278.66" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="175.12" cy="128.61" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="126.77" cy="114.43" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="147.32" cy="207.46" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="194.50" cy="166.79" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="159.98" cy="123.27" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="112.65" cy="195.99" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="210.81" cy="236.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="120.39" cy="174.31" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="93.61" cy="196.54" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="210.28" cy="222.22" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="209.67" cy="198.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="309.46" cy="195.92" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="222.49" cy="155.48" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="147.13" cy="204.00" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="210.04" cy="287.97" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="225.18" cy="85.40" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="85.69" cy="166.28" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.10" cy="188.51" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="267.96" cy="230.81" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.51" cy="34.08" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="158.20" cy="59.54" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="102.32" cy="96.55" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="110.90" cy="144.22" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="152.16" cy="69.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="92.39" cy="118.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="243.91" cy="220.57" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="97.85" cy="104.41" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="129.94" cy="120.22" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="44.06" cy="218.04" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="92.68" cy="40.23" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="243.41" cy="231.75" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="58.54" cy="162.43" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="111.04" cy="267.85" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="177.09" cy="52.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="213.49" cy="121.49" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="98.82" cy="111.88" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="110.16" cy="251.32" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="99.35" cy="240.37" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="92.66" cy="75.47" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="216.43" cy="139.92" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="238.94" cy="145.82" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="69.81" cy="182.08" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="154.28" cy="99.28" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="140.63" cy="300.80" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="212.18" cy="170.21" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="272.57" cy="160.46" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="121.87" cy="227.52" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="118.40" cy="58.51" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="147.80" cy="217.48" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="150.13" cy="114.75" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="284.29" cy="210.97" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="125.60" cy="51.84" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="143.61" cy="92.18" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="118.38" cy="230.04" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="162.32" cy="219.02" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="132.93" cy="233.12" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="249.88" cy="243.36" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="124.92" cy="190.61" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="150.90" cy="271.24" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="248.35" cy="225.47" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="59.45" cy="158.85" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="198.04" cy="180.74" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="96.42" cy="199.42" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="221.25" cy="87.28" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="143.13" cy="85.52" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="220.44" cy="95.50" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="182.45" cy="215.17" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="235.58" cy="185.38" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="93.00" cy="191.77" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="95.58" cy="152.44" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="123.99" cy="235.34" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="215.37" cy="244.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="261.13" cy="116.23" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="193.77" cy="162.46" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="250.16" cy="109.54" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="174.82" cy="227.66" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="251.04" cy="76.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="100.66" cy="157.81" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="171.86" cy="124.76" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="157.15" cy="147.75" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="90.17" cy="98.69" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="244.66" cy="55.25" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="235.61" cy="158.02" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="176.66" cy="251.19" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="128.65" cy="282.34" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="52.61" cy="126.66" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="181.94" cy="157.48" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="102.51" cy="234.76" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="213.66" cy="230.88" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="146.27" cy="154.84" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="248.96" cy="78.68" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="306.64" cy="190.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="120.24" cy="94.25" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="156.80" cy="134.51" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="168.92" cy="145.42" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="257.68" cy="191.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="213.59" cy="190.86" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="186.39" cy="149.18" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="159.24" cy="102.55" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="103.05" cy="53.67" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="274.34" cy="101.80" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="112.50" cy="182.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="54.55" cy="94.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="140.60" cy="299.29" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="125.96" cy="219.43" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="95.17" cy="45.02" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="69.37" cy="77.29" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="89.67" cy="195.65" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="109.43" cy="58.76" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="107.28" cy="240.27" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="79.66" cy="204.08" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="133.31" cy="199.53" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="217.75" cy="58.74" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.90" cy="168.93" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="198.19" cy="249.65" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="241.46" cy="110.25" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="126.76" cy="227.36" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="211.27" cy="234.22" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="215.51" cy="155.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="194.44" cy="87.66" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="238.72" cy="103.14" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="279.64" cy="127.93" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="109.52" cy="247.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="101.39" cy="247.21" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="218.99" cy="235.75" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="82.46" cy="139.65" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="230.73" cy="177.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="212.06" cy="85.28" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="141.43" cy="150.38" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="209.90" cy="153.78" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="149.15" cy="133.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="229.74" cy="139.36" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="178.56" cy="174.24" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="107.12" cy="103.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="178.88" cy="15.17" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="138.75" cy="142.95" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="245.17" cy="114.59" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="90.13" cy="212.06" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="157.49" cy="154.08" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="234.84" cy="134.06" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="284.36" cy="132.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="130.21" cy="187.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="228.09" cy="198.79" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="200.65" cy="298.81" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="209.25" cy="168.31" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="97.39" cy="45.60" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="270.88" cy="188.13" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="152.19" cy="35.43" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="286.79" cy="70.39" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="62.07" cy="91.30" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="243.09" cy="205.04" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="172.50" cy="277.14" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="177.85" cy="15.00" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="96.18" cy="208.98" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="83.53" cy="220.43" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="184.92" cy="190.54" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="219.32" cy="211.69" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="128.57" cy="260.32" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="93.65" cy="182.32" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="132.06" cy="173.65" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="138.93" cy="179.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="201.21" cy="64.52" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="181.22" cy="90.21" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="80.19" cy="73.06" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="89.60" cy="203.01" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="198.87" cy="265.94" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="66.72" cy="276.22" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="89.24" cy="142.95" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="98.02" cy="248.67" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="156.99" cy="221.72" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="215.83" cy="199.11" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.79" cy="24.88" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="205.52" cy="165.16" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="102.09" cy="147.34" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="99.90" cy="137.44" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="171.14" cy="280.48" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="290.10" cy="140.36" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="241.68" cy="160.80" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="175.92" cy="112.45" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="23.50" cy="165.01" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="181.20" cy="195.83" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="198.88" cy="126.59" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="130.60" cy="56.79" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="55.17" cy="125.61" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="126.85" cy="204.25" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="217.98" cy="88.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="217.32" cy="198.38" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="233.59" cy="166.54" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="91.68" cy="153.31" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="109.38" cy="115.42" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="152.49" cy="175.02" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="102.45" cy="152.42" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="216.52" cy="105.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="46.77" cy="217.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="43.76" cy="187.48" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="235.14" cy="138.60" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="133.03" cy="248.89" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="175.98" cy="248.57" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="189.73" cy="210.98" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="39.22" cy="191.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="146.56" cy="199.68" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="162.66" cy="187.85" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="237.98" cy="200.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="276.37" cy="65.45" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="246.11" cy="234.59" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="145.04" cy="233.48" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="145.34" cy="249.66" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="133.90" cy="139.99" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="36.56" cy="194.24" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="50.92" cy="189.07" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="157.61" cy="268.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="90.01" cy="48.12" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="156.30" cy="62.56" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="299.12" cy="231.59" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="120.76" cy="122.05" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="159.70" cy="160.64" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="194.40" cy="267.39" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="118.19" cy="64.41" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="162.24" cy="307.62" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="256.93" cy="114.44" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="210.49" cy="123.53" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="126.60" cy="120.64" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="139.36" cy="172.00" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="280.23" cy="123.61" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="141.57" cy="103.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="206.88" cy="228.29" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="244.70" cy="108.77" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="134.59" cy="179.04" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="221.00" cy="201.57" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="172.84" cy="239.96" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="74.43" cy="169.66" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="82.63" cy="222.20" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="247.35" cy="207.62" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="148.31" cy="66.89" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="162.10" cy="184.61" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="273.02" cy="161.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="120.41" cy="41.84" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="194.30" cy="205.55" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="213.63" cy="143.52" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="99.09" cy="168.24" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="196.76" cy="245.95" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.37" cy="110.56" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="233.94" cy="28.86" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="192.43" cy="219.32" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.19" cy="65.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="265.21" cy="229.67" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="184.72" cy="127.44" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="191.95" cy="168.60" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="244.78" cy="55.70" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="79.14" cy="71.83" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="305.10" cy="230.74" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="114.02" cy="140.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="176.29" cy="275.42" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="109.16" cy="155.26" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="226.96" cy="314.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="99.90" cy="131.28" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="248.04" cy="172.41" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="83.09" cy="161.39" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="78.56" cy="67.88" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="103.57" cy="217.36" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="177.15" cy="82.05" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="193.17" cy="201.03" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="109.05" cy="178.97" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="157.59" cy="71.27" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="176.46" cy="177.34" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="174.67" cy="198.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="236.80" cy="142.45" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="173.41" cy="204.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="197.88" cy="137.84" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="198.65" cy="234.03" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.13" cy="219.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="128.47" cy="64.25" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="112.44" cy="165.80" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="162.97" cy="195.21" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="196.80" cy="126.22" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="131.05" cy="194.00" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="229.22" cy="315.00" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="227.80" cy="171.18" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="144.31" cy="194.64" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="238.68" cy="197.90" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="282.25" cy="206.33" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="172.32" cy="107.33" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.56" cy="138.36" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="215.69" cy="90.54" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="147.36" cy="220.60" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="131.58" cy="179.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="140.04" cy="159.21" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="148.57" cy="231.72" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="220.43" cy="209.62" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="134.36" cy="102.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="37.99" cy="143.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="181.96" cy="77.41" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="44.36" cy="181.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="20.54" cy="168.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="278.81" cy="130.06" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="169.11" cy="191.28" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="91.18" cy="240.44" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="125.97" cy="281.37" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="173.94" cy="132.21" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="217.70" cy="155.56" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="151.61" cy="76.55" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="275.91" cy="60.71" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="185.53" cy="189.54" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="75.56" cy="108.95" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="160.42" cy="206.19" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="38.25" cy="144.79" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="138.18" cy="103.70" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="83.50" cy="188.79" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="108.07" cy="62.49" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="165.76" cy="170.63" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.04" cy="30.23" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="302.03" cy="195.77" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="152.05" cy="111.14" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="165.72" cy="190.99" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="205.31" cy="241.27" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="136.20" cy="190.01" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="175.74" cy="147.68" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="73.54" cy="142.89" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="181.04" cy="92.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="163.57" cy="225.68" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="152.68" cy="277.99" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="250.71" cy="155.52" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="164.35" cy="232.14" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="103.53" cy="242.30" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="134.08" cy="70.94" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="194.07" cy="139.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="194.01" cy="181.06" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="180.49" cy="39.97" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="111.73" cy="269.02" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="156.33" cy="227.89" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="118.67" cy="60.62" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="123.61" cy="183.95" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="176.45" cy="154.32" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="143.68" cy="24.09" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="184.53" cy="225.34" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="146.69" cy="30.19" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="100.02" cy="107.21" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="193.95" cy="274.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="148.48" cy="184.37" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="199.91" cy="111.90" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="213.57" cy="282.92" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="102.77" cy="103.88" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="232.32" cy="281.38" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="277.11" cy="170.13" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="178.59" cy="57.26" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="118.16" cy="204.48" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="215.84" cy="289.98" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="288.04" cy="71.01" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="204.59" cy="161.79" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="111.23" cy="220.95" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="108.49" cy="87.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="177.18" cy="254.49" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="116.77" cy="247.19" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="191.59" cy="265.65" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="197.77" cy="106.83" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="217.73" cy="80.69" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="201.83" cy="17.41" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="138.40" cy="75.50" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="181.82" cy="83.66" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="75.85" cy="139.40" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="245.83" cy="81.77" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="195.02" cy="244.87" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="145.62" cy="28.05" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="223.69" cy="189.80" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="152.68" cy="127.61" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="213.52" cy="206.80" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="231.96" cy="96.98" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="179.67" cy="152.90" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="99.39" cy="194.04" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="178.57" cy="127.73" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="161.03" cy="222.91" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="140.16" cy="218.22" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="164.78" cy="153.78" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="161.30" cy="99.10" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="168.76" cy="221.50" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="119.57" cy="224.43" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="168.03" cy="141.27" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="250.67" cy="270.56" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="200.09" cy="23.09" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="201.43" cy="180.53" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="158.82" cy="240.32" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="246.96" cy="157.25" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="71.72" cy="119.78" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="300.51" cy="231.28" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="274.97" cy="254.15" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="250.04" cy="175.60" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="27.19" cy="165.51" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="132.02" cy="145.88" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="221.26" cy="226.60" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="167.30" cy="106.34" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="128.56" cy="190.85" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="134.60" cy="154.35" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="117.24" cy="97.11" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="247.59" cy="136.56" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="87.90" cy="96.17" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="160.10" cy="237.01" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="39.60" cy="113.81" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="170.49" cy="213.97" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="52.06" cy="98.64" r="2.2" fill="#839cb6" stroke="none" stroke-width="0"></circle><circle cx="252.04" cy="191.23" r="9" fill="none" stroke="#142b52" stroke-width="1.6"></circle><circle cx="252.04" cy="191.23" r="3.7" fill="#142b52" stroke="white" stroke-width="1"></circle></svg>
+</div>
+<div>
+<strong>A closer look</strong><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 330 330" id="detail" role="img" aria-label="Neighborhood centered on the selected row"><circle cx="165.00" cy="165.00" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="312.19" cy="306.14" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="160.04" cy="279.59" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="5.46" cy="28.04" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="48.60" cy="123.65" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="204.82" cy="164.09" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="14.29" cy="66.86" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="298.20" cy="143.07" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="101.69" cy="262.67" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="65.59" cy="233.49" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="131.81" cy="280.93" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="136.72" cy="31.97" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="70.49" cy="212.20" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><circle cx="150.86" cy="54.53" r="4.5" fill="#8197ad" stroke="none" stroke-width="0"></circle><line x1="165" y1="165" x2="204.82001158632505" y2="164.08702018812744" stroke="#c76b29" stroke-width="1.8"></line><circle cx="204.82" cy="164.09" r="6" fill="#c15317" stroke="white" stroke-width="1.4"></circle><circle cx="-80.53" cy="215.58" r="6" fill="#106652" stroke="white" stroke-width="1.4"></circle><circle cx="165.00" cy="165.00" r="6.4" fill="#142b52" stroke="white" stroke-width="1.5"></circle><text x="165" y="186" font-weight="700" font-size="13" stroke="white" stroke-width="3" paint-order="stroke" fill="#142b52" text-anchor="middle">0</text><text x="204.82001158632505" y="151.08702018812744" font-weight="700" font-size="13" stroke="white" stroke-width="3" paint-order="stroke" fill="#a74711" text-anchor="middle">196</text></svg>
+</div>
+</div>
+<div class="keys">
+<span><b style="color:#142b52">●</b> Selected row</span><span><b style="color:#c15317">●</b> Closest on the map</span><span><b style="color:#106652">●</b> Original closest, if different and in view</span>
+</div>
+<div id="note" class="audit" aria-live="polite">Row <b>0</b> is closest to <b>196</b> on this map. In 100 dimensions its closest neighbor is <b>287</b>, and 196 ranks <b>3</b> out of 499 by distance.</div>
+</div>
+<figcaption><span class="onlyjs">Choose a dot on the full map or enter its row number, then switch seeds. The close-up adjusts its scale to the local neighborhood.</span><span class="nojs">This view follows row 0 with seed 42 and perplexity 5. Open the file in a browser with JavaScript enabled to select another point or compare seeds.</span><small>Same data, different maps</small></figcaption></figure>
+<p>In the original data, though, you have to go all the way down to 302nd place to find 229. You can check this by taking the hundred numbers in row 190 and sorting the other 499 rows by their distance from it.</p>
+<p>On the third map, 190 landed next to row 2, its closest neighbor in the original data. Here’s what happened when we kept changing the starting positions.</p>
+<div class="followup" data-demonstration="3">
+<div style="margin:1em 0;font:14px system-ui;color:#263e51">
+<div style="margin-bottom:9px;font-weight:650">Closest to row 190 on each map</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:4px">
+<span style="text-align:center;border-radius:4px;padding:7px 0;background:#f8e0c9;color:#813b19"><small style="font-size:11px;color:inherit;display:block">seed 42</small><b style="font-size:17px">229</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#f8e0c9;color:#813b19"><small style="font-size:11px;color:inherit;display:block">seed 43</small><b style="font-size:17px">229</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 44</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#f8e0c9;color:#813b19"><small style="font-size:11px;color:inherit;display:block">seed 45</small><b style="font-size:17px">229</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#f8e0c9;color:#813b19"><small style="font-size:11px;color:inherit;display:block">seed 46</small><b style="font-size:17px">229</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 47</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 48</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#e4ebf4;color:#2b3f5f"><small style="font-size:11px;color:inherit;display:block">seed 49</small><b style="font-size:17px">387</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 50</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 51</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#f8e0c9;color:#813b19"><small style="font-size:11px;color:inherit;display:block">seed 52</small><b style="font-size:17px">229</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 53</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#e4ebf4;color:#2b3f5f"><small style="font-size:11px;color:inherit;display:block">seed 54</small><b style="font-size:17px">144</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 55</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 56</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 57</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 58</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 59</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#c4e8df;color:#154839"><small style="font-size:11px;color:inherit;display:block">seed 60</small><b style="font-size:17px">2</b></span><span style="text-align:center;border-radius:4px;padding:7px 0;background:#e4ebf4;color:#2b3f5f"><small style="font-size:11px;color:inherit;display:block">seed 61</small><b style="font-size:17px">10</b></span>
+</div>
+<div style="font-size:13px;margin-top:8px">Row 2 is closest in the original data. The first two tiles use the two seeds in the plot above.</div>
+</div>
+</div>
+<p>Now click “Try row 421” and take a look at row 100 beside it. We got that pair on all twenty maps, though in the original data you’d have to go down to 77th place to find 100.</p>
+<p>Of the 500 dots, 219 kept the same neighbor on all twenty maps. In 58 of those cases it was somebody other than the closest neighbor in the original data. We picked 421 because 77th was the worst ranking among those 58.</p>
+<details class="worked extra"><summary>How often did all twenty maps agree?</summary><p>Each map starts with the same 500 rows of random numbers and a different starting position for the dots. The table shows what happens as we ask for agreement across more runs.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr>
+<th>Runs</th>
+<th>Agreed on a neighbor</th>
+<th>Agreed on the wrong one</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>360</td>
+<td>109</td>
+</tr>
+<tr>
+<td>5</td>
+<td>317</td>
+<td>89</td>
+</tr>
+<tr>
+<td>10</td>
+<td>275</td>
+<td>79</td>
+</tr>
+<tr>
+<td>20</td>
+<td>219</td>
+<td>58</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row includes all the runs in the previous one. These are counts for this sample with perplexity 5. The most extreme example among the 58 was row 421.</p>
+<p>To reproduce these runs, use NumPy 2.3.5 and scikit-learn 1.8.0 in a fresh process. Other builds may place the dots differently.</p>
+<pre class="python"><code>import os
+for key in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ[key] = "1"
+
+import numpy as np
+from sklearn.manifold import TSNE
+
+X = np.random.default_rng(17).standard_normal((500, 100))
+
+def neighbors(z):
+    norms = (z * z).sum(axis=1)
+    d = norms[:, None] + norms[None, :] - 2 * z @ z.T
+    np.fill_diagonal(d, np.inf)
+    return np.argsort(d, axis=1)[:, :-1]
+
+old = neighbors(X)
+runs = []
+for seed in range(42, 62):
+    xy = TSNE(n_components=2, random_state=seed,
+              perplexity=5, init="random", learning_rate="auto",
+              max_iter=1000, n_jobs=1).fit_transform(X)
+    runs.append(neighbors(xy)[:, 0])
+for count in (2, 5, 10, 20):
+    same = (runs[:count] == runs[0]).all(axis=0)
+    wrong = runs[0] != old[:,0]
+    print(count, 'runs:', same.sum(), 'agree,', (same &amp; wrong).sum(), 'disagree with original')
+print('Row 190, nearest in original:', old[190,0])
+print('Row 190, nearest on maps:', [int(r[190]) for r in runs])
+print('Original rank of row 229:', old[190].tolist().index(229) + 1)
+print('Rows that agreed every time on a different neighbor:')
+for i in np.where(same &amp; wrong)[0]:
+    print(i, 'maps:', runs[0][i], 'original:', old[i,0], 'rank:', old[i].tolist().index(runs[0][i]) + 1)</code></pre>
+<small style="display:block;margin-top:1em;color:#526578;font:13px system-ui">New run of the random-data example</small></details>
+<p>Of course, on a playlist it hardly matters if the second song comes first. We also tried making two playlists of ten songs apiece, one using the first map and the other using the original hundred numbers. For 398 of the 500 starting songs the two playlists had just one or two tracks in common.</p>
+<details class="worked extra"><summary>How many neighbors stayed together?</summary><div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Out of 500 points</th>
+<th style="text-align: right;">Perplexity 5</th>
+<th style="text-align: right;">Perplexity 50</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First map kept the original nearest neighbor</td>
+<td style="text-align: right;">279</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td>Both maps picked the same neighbor</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr class="odd">
+<td>Both agreed on a different neighbor from the original</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">42</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How many of the ten nearest neighbors survive?</h3>
+<p>For each point in plot A, count how many of its ten nearest neighbors were also in the original top ten. Here’s how row 0, which kept one neighbor, compares with the other 499 points.</p>
+<figure class="barline"><div class="hist">
+<div class="histhead">
+<span>Neighbors kept out of ten</span><span>Number of points</span>
+</div>
+<div class="r">
+<b>0</b><span style="width:4.9505%"></span><b>10</b>
+</div>
+<div class="r">
+<b>1</b><span style="width:100.0000%"></span><b>202</b>
+</div>
+<div class="r">
+<b>2</b><span style="width:97.0297%"></span><b>196</b>
+</div>
+<div class="r">
+<b>3</b><span style="width:34.1584%"></span><b>69</b>
+</div>
+<div class="r">
+<b>4</b><span style="width:8.9109%"></span><b>18</b>
+</div>
+<div class="r">
+<b>5</b><span style="width:2.4752%"></span><b>5</b>
+</div>
+</div>
+<figcaption>At perplexity 5 and seed 42, 398 of the 500 points kept either one or two of their ten nearest neighbors. None kept more than five.<small>Calculated from the same random input as plot A.</small></figcaption></figure><p>If we picked ten neighbors at random for each point, we’d expect <code>10 × 10 / 499</code>, or about 0.2, matches per point. Five points on this map kept five neighbors each.</p></details>
+<details><summary>Reproduce the neighbor counts</summary><p>For the closest match, use the versions above and set OMP_NUM_THREADS, MKL_NUM_THREADS and OPENBLAS_NUM_THREADS to 1 before starting Python.</p>
+<pre><code>import numpy as np
+from sklearn.manifold import TSNE
+
+X = np.random.default_rng(17).standard_normal((500, 100))
+
+def neighbors(z):
+    norms = (z * z).sum(axis=1)
+    d = norms[:, None] + norms[None, :] - 2 * z @ z.T
+    np.fill_diagonal(d, np.inf)
+    return np.argsort(d, axis=1)[:, :-1]
+
+old = neighbors(X)
+for p in (5, 50):
+    for seed in (42, 43):
+        xy = TSNE(n_components=2, random_state=seed,
+                  perplexity=p, init="random", learning_rate="auto",
+                  max_iter=1000, n_jobs=1).fit_transform(X)
+        new = neighbors(xy)
+        rank = np.argmax(old == new[:, :1], axis=1) + 1
+        kept = (new[:, :10, None] == old[:, None, :10]).sum(axis=(1, 2))
+        print(p, seed, new[190, 0], rank[190])
+        print(np.bincount(kept, minlength=11))</code></pre></details>
+<details class="worked"><summary>From a dinosaur to a star</summary><p>For another way to play with the same idea, the authors of <a href="https://www.research.autodesk.com/publications/same-stats-different-graphs/">Same Stats, Different Graphs</a> start with the picture they want. A dinosaur turns into a star while the averages, standard deviations and correlation stay the same to two decimal places.</p></details>
+<p class="ref"><em>Reading</em> · <a href="https://distill.pub/2016/misread-tsne/">How to Use t-SNE Effectively</a>, especially the example with random data in §4.</p>
+</div>
+</section>
+<script src="/mlwebsite/assets/points.js"></script>
+
+
+
+
+
+  
+  
+    <p class="post-related">
+      <strong>Related note</strong> ·
+      <a href="/mlwebsite/2025/11/12/shuffled-answers.html">Six Ways to Ask About Mercury</a>
+    </p>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<div class="post-nav">
+  <span>
+    
+      <i class="icon fa-solid fa-angle-left"></i> Previous post<br>
+      <a href="/mlwebsite/2025/07/23/small-autograd.html">
+        Two Ways to Lose Half a Derivative
+      </a>
+    
+  </span>
+  <span>
+    
+      Next post <i class="icon fa-solid fa-angle-right"></i><br>
+      <a href="/mlwebsite/2025/09/14/othello-board.html">
+        Reading an Othello Board the Model Never Saw
+      </a>
+    
+  </span>
+</div>
+  </section>
+
+
+    </main>
+    
+
+
+<footer class="background" style="--image: url('')" data-size="wide">
+  <!--
+    <div>
+      Extra details like contact info or address
+    </div>
+  -->
+
+  <div>
+    
+      
+      
+      
+
+
+
+  <div class="button-wrapper">
+    <a class="button" href="mailto:edisonly2200@gmail.com" data-tooltip="Email" data-style="bare" aria-label="Email">
+      <i class="icon fa-solid fa-envelope"></i>
+      
+    </a>
+  </div>
+
+
+    
+  </div>
+
+  <div>
+    © 2026
+    
+      |   Built with
+    <a href="https://github.com/greenelab/lab-website-template">
+      Lab Website Template
+    </a>
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>

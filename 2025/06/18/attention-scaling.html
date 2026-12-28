@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!--
+  put your analytics (e.g. Google Analytics) tracking code here
+-->
+
+  <!--
+  put your search engine verification (e.g. Google Search Console) tag here
+-->
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>A Word With a Score of Zero</title>
+
+<link rel="icon" href="/mlwebsite/images/icon.png">
+
+<meta name="title" content="A Word With a Score of Zero">
+<meta name="description" content="Dividing zero by eight still gives you zero, so how does the word “chased” go from getting 0.03% of a model’s attention to getting nearly a fifth of it?">
+
+<meta property="og:title" content="A Word With a Score of Zero">
+
+<meta property="og:description" content="Dividing zero by eight still gives you zero, so how does the word “chased” go from getting 0.03% of a model’s attention to getting nearly a fifth of it?">
+<meta property="og:url" content="https://edisonly1.github.io/mlwebsite/2025/06/18/attention-scaling.html">
+<meta property="og:image" content="">
+<meta property="og:locale" content="en_US">
+
+<meta property="twitter:title" content="A Word With a Score of Zero">
+<meta property="twitter:description" content="Dividing zero by eight still gives you zero, so how does the word “chased” go from getting 0.03% of a model’s attention to getting nearly a fifth of it?">
+<meta property="twitter:url" content="https://edisonly1.github.io/mlwebsite/2025/06/18/attention-scaling.html">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:image" content="">
+
+
+  <meta name="author" content="Edison Yang">
+  <meta property="og:type" content="article">
+  <meta property="og:updated_time" content="2025-06-18T00:00:00-04:00">
+  <meta property="article:published_time" content="2025-06-18T00:00:00-04:00">
+  <meta property="article:modified_time" content="2025-06-18T00:00:00-04:00">
+  <meta name="revised" content="2025-06-18T00:00:00-04:00">
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "BlogPosting",
+      "author": { "@type": "Person", "name": "Edison Yang" },
+      "datePublished": "2025-06-18T00:00:00-04:00",
+      "dateModified": "2025-06-18T00:00:00-04:00",
+    
+    "name": "A Word With a Score of Zero",
+    "description": "Dividing zero by eight still gives you zero, so how does the word “chased” go from getting 0.03% of a model’s attention to getting nearly a fifth of it?",
+    "headline": "A Word With a Score of Zero",
+    "publisher": {
+      "@type": "Organization",
+      "logo": { "@type": "ImageObject", "url": "/mlwebsite/images/icon.png" }
+    },
+    "url": "https://edisonly1.github.io/mlwebsite/2025/06/18/attention-scaling.html"
+  }
+</script>
+
+<link rel="alternate" type="application/rss+xml" href="https://edisonly1.github.io/mlwebsite/feed.xml">
+
+  <!-- Google Fonts -->
+<!-- automatically get url from fonts used in theme file -->
+
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?display=swap&&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Literata:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600" rel="stylesheet">
+
+<!-- Font Awesome icons (load asynchronously due to size) -->
+
+<link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
+<noscript>
+  <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
+</noscript>
+
+  <!-- third party styles -->
+<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
+<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
+
+<!-- include all sass in styles folder -->
+
+
+  
+    <link href="/mlwebsite/_styles/-theme.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/alert.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/all.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/anchor.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/article.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/background.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/body.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/bold.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/button.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/card.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/checkbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/citation.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/code.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/cols.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/dark-toggle.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/details.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/feature.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/figure.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/float.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/font.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/footer.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/form.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/grid.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/header.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/heading.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/highlight.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/home.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/icon.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/image.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/link.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/list.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/main.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/member-interests.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/news.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/paragraph.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/portrait.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-excerpt.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-nav.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/project.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/publication.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/quote.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/rule.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-box.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/section.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/table.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tags.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/textbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tooltip.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/util.css" rel="stylesheet">
+  
+
+
+<!-- include all css in styles folder -->
+
+
+
+  <!-- third party scripts -->
+<script src="https://unpkg.com/@popperjs/core@2" defer></script>
+<script src="https://unpkg.com/tippy.js@6" defer></script>
+<script src="https://unpkg.com/mark.js@8" defer></script>
+
+<!-- include all js in scripts folder -->
+
+
+  <script src="/mlwebsite/_scripts/anchors.js"></script>
+
+  <script src="/mlwebsite/_scripts/article.js"></script>
+
+  <script src="/mlwebsite/_scripts/dark-mode.js"></script>
+
+  <script src="/mlwebsite/_scripts/fetch-tags.js"></script>
+
+  <script src="/mlwebsite/_scripts/search.js"></script>
+
+  <script src="/mlwebsite/_scripts/site-search.js"></script>
+
+  <script src="/mlwebsite/_scripts/table-wrap.js"></script>
+
+  <script src="/mlwebsite/_scripts/tooltip.js"></script>
+
+
+</head>
+
+  <body>
+    
+
+
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('')" data-no-home>
+  
+
+  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
+
+  <nav>
+    
+    
+    
+    
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/" data-tooltip="Home">
+          Home
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/blog/" data-tooltip="Technical articles, research notes and paper discussions" aria-current="page">
+          Blog
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/people/" data-tooltip="Members, affiliations and research interests">
+          People
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/join/" data-tooltip="How to get involved">
+          Join Us
+        </a>
+      
+    
+  </nav>
+</header>
+
+    <main>
+      <!--
+  modify main content of page:
+  - add section breaks
+  - attach section properties
+  - filter out blank sections
+-->
+
+
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="1">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size>1</size>
+-->
+
+
+<h1 class="center">A Word With a Score of Zero</h1>
+
+<div class="post-info">
+  
+    
+    
+      
+      
+        
+
+
+
+
+
+<div class="portrait-wrapper">
+  <a href="/mlwebsite/members/edison-yang.html" class="portrait" data-style="tiny" aria-label="Edison Yang">
+    
+      <span class="portrait-name">
+        Edison Yang
+      </span>
+    
+
+    
+      <span class="portrait-description">
+        Student Organizer
+      </span>
+    
+
+    
+      <span class="portrait-affiliation">
+        Lambert High School
+      </span>
+    
+  </a>
+</div>
+
+      
+    
+  
+
+  
+  
+
+  
+    <span data-tooltip="Originally published on">
+      <i class="icon fa-regular fa-calendar"></i>
+      <span>June 18, 2025</span>
+    </span>
+  
+
+  
+</div>
+
+
+  
+
+
+  <div class="tags">
+    
+      <a href='/mlwebsite/blog?search="tag:%20independent-notes"' class="tag" data-tooltip='Show items with the tag "independent-notes"'>
+        independent-notes
+      </a>
+    
+      <a href='/mlwebsite/blog?search="tag:%20walkthrough"' class="tag" data-tooltip='Show items with the tag "walkthrough"'>
+        walkthrough
+      </a>
+    
+  </div>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<section class="mlnote">
+<div class="copy">
+<p>When a language model gets to “it” in “The dog chased the ball until it rolled under the fence,” the obvious words to compare are “dog” and “ball.” If we want to find out what happens when we divide the attention scores by eight, we can get a better view by watching “chased,” whose score stays at zero throughout.</p>
+<p>Let’s begin by looking at a single attention head, the part of the model that decides how much weight to give each word. Say it gives “dog” a score of 8, “ball” a 4 and “chased” a 0. To get from a score to a weight, we raise <em>e</em> (about 2.72) to that power and divide by the sum of all three results. This calculation goes by the name of <em>softmax</em>, and since <em>e</em> to the power of zero is 1, “chased” gets a share too.</p>
+<section class="exbox weight-lab" aria-label="How much attention goes to each word?" data-lab="weights" hidden=""><div class="exhead">How much attention goes to each word?</div>
+<label class="exlabel">Gap between scores <b data-v="gap">4</b><input type="range" min="0" max="8" value="4" step="0.25" data-in="gap"></label><div class="exrow">
+<button type="button" data-do="1" aria-pressed="true">Raw scores</button><button type="button" data-do="8" aria-pressed="false">Divide by 8</button><button type="button" data-do="64" aria-pressed="false">Divide by 64</button>
+</div>
+<div class="exbars">
+<div class="exbar">
+<b>dog</b><span class="extrack"><i data-v="bar0"></i></span><span data-v="share0"></span>
+</div>
+<div class="exbar">
+<b>ball</b><span class="extrack"><i data-v="bar1"></i></span><span data-v="share1"></span>
+</div>
+<div class="exbar">
+<b>chased</b><span class="extrack"><i data-v="bar2"></i></span><span data-v="share2"></span>
+</div>
+</div>
+<div class="exsmall" data-v="numbers" aria-live="polite"></div>
+<div class="exrow"><button type="button" data-do="reset">Reset scores</button></div></section>
+<figure style="max-width:720px"><div class="snap"><img src="/mlwebsite/images/blog/attention.png" alt="Raw attention concentrates 98.17 percent on key one. Scaling gives the three keys 50.65, 30.72 and 18.63 percent." decoding="async"></div>
+<figcaption>With the original scores, the third word barely registers. After division by eight it gets almost a fifth of the attention.<small>Three scores with d = 64</small></figcaption></figure>
+<p>With the original scores we’re adding up roughly 2,981, 55 and 1. If you’re having trouble finding the bar for “chased,” try working out how much of your screen you’d need for one part in 3,037.</p>
+<p>Try “Divide by 8.” The scores going into softmax are now 1, ½ and 0, so we’re adding up 2.72, 1.65 and 1. The last number hasn’t changed, yet it now accounts for nearly a fifth of the total.</p>
+<p>Adding 10 to each of the original scores, on the other hand, leaves the bars exactly where they were. All three numbers pick up a factor of <em>e</em> to the tenth power, which cancels when we divide. Try moving the slider that changes the gap between the scores.</p>
+<details class="worked extra"><summary>Why the original Transformer divides by 8</summary><div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>What goes into softmax</th>
+<th style="text-align: right;">Share for the first word</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8, 4, 0</td>
+<td style="text-align: right;">98.17%</td>
+</tr>
+<tr class="even">
+<td>Divide by 8</td>
+<td style="text-align: right;">50.65%</td>
+</tr>
+<tr class="odd">
+<td>Divide by 64</td>
+<td style="text-align: right;">35.44%</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each word it can look at, the model computes a score using two lists of 64 numbers. One list is the <em>query</em> for “it” and the other is the <em>key</em> for a word like “dog.” Multiply the first entries together, the second entries together and so on, then add up the 64 products to get the score.</p>
+<p>To turn those scores into shares, a function called <em>softmax</em> raises e to the power of each score and divides by the sum of the results. With the raw scores, “dog” gets <code>exp(8) / exp(4)</code> times as much attention as “ball,” a ratio of about 55 to 1. Dividing both scores by 8 first brings that ratio down to 1.65.</p>
+<p>Footnote 4 of <em>Attention Is All You Need</em> explains where the 8 comes from. If the entries in the two lists are independent random numbers with mean zero and variance one, each product has variance one as well. Adding the 64 products gives us a variance of 64 and a standard deviation of √64, or 8.</p>
+<p>Dividing by 8 brings that standard deviation back to one. If we were to increase the length of each list to 256, we’d divide by 16. This way, making the lists longer doesn’t by itself push the head toward putting nearly all its weight on one word.</p></details>
+<p>On page five of <a href="https://aclanthology.org/W19-4828.pdf#page=5">What Does BERT Look At?</a> the authors describe a head that often connects a direct object to its verb. In “the dog chased the ball,” the arrow goes from “ball” to “chased.” What happens if we give it two verbs to choose from, as in “the dog chased the boy who threw the ball”?</p>
+<div class="followup" data-demonstration="1">
+<p style="font-size:inherit;line-height:inherit">Leave the scores at 8, 4 and 0 for a moment. If we added more words with the same score as “ball,” how many 4s would it take to outweigh the 8?</p>
+<p>It takes <strong>55 words</strong> with the original scores and <strong>two</strong> when we divide by eight. In the second case “dog” still gets more attention than any other word, but its share drops to 39% as soon as we add one more “ball.”</p>
+<details class="worked extra"><summary>Where do 55 and 2 come from?</summary><p>Softmax gives “dog” exp(8 − 4) times the weight of “ball,” about 54.6. Divide the scores by eight and that ratio drops to exp(0.5), about 1.65. We’ve held the scores fixed here so we can isolate the effect of adding words. In a real sentence the scores can change as well.</p>
+<pre class="python"><code>from math import exp
+
+# Keep the original scores for dog, ball and chased.
+# Each extra position gets the same score as ball.
+for scale in (1, 8):
+    dog, ball, chased = [exp(s / scale) for s in (8, 4, 0)]
+    for count in (1, 2, 54, 55):
+        total = dog + count * ball + chased
+        print(scale, count, round(100*dog/total, 3), round(100*count*ball/total, 3))</code></pre></details>
+</div>
+<p class="ref"><em>Reading</em> · <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>, §3.2.1 and footnote 4.</p>
+</div>
+</section>
+
+
+
+
+  
+  
+    <p class="post-related">
+      <strong>Related note</strong> ·
+      <a href="/mlwebsite/2025/10/21/position-information.html">Reading Maya’s Call Log</a>
+    </p>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<div class="post-nav">
+  <span>
+    
+  </span>
+  <span>
+    
+      Next post <i class="icon fa-solid fa-angle-right"></i><br>
+      <a href="/mlwebsite/2025/07/23/small-autograd.html">
+        Two Ways to Lose Half a Derivative
+      </a>
+    
+  </span>
+</div>
+  </section>
+
+
+    </main>
+    
+
+
+<footer class="background" style="--image: url('')" data-size="wide">
+  <!--
+    <div>
+      Extra details like contact info or address
+    </div>
+  -->
+
+  <div>
+    
+      
+      
+      
+
+
+
+  <div class="button-wrapper">
+    <a class="button" href="mailto:edisonly2200@gmail.com" data-tooltip="Email" data-style="bare" aria-label="Email">
+      <i class="icon fa-solid fa-envelope"></i>
+      
+    </a>
+  </div>
+
+
+    
+  </div>
+
+  <div>
+    © 2026
+    
+      |   Built with
+    <a href="https://github.com/greenelab/lab-website-template">
+      Lab Website Template
+    </a>
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>

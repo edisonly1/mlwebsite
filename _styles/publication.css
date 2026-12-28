@@ -1,0 +1,116 @@
+.publication {
+  padding: 18px 0;
+  text-align: left;
+}
+
+.publication-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.publication[data-figure] {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 24px 0;
+}
+
+.publication-figure {
+  margin: 0;
+}
+
+.publication-figure a {
+  display: block;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border: solid 1px var(--light-gray);
+  border-radius: var(--rounded);
+  background: #ffffff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.publication-figure a:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px var(--overlay);
+}
+
+.publication-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.publication-badge {
+  margin-bottom: 2px;
+  padding: 1px 8px;
+  border-radius: var(--rounded);
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: var(--bold);
+  letter-spacing: 0.02em;
+}
+
+.publication[data-figure] .publication-title {
+  font-size: var(--large);
+  line-height: var(--compact);
+}
+
+.publication + .publication {
+  border-top: solid 1px var(--light-gray);
+}
+
+.publication-title {
+  color: var(--text);
+  font-weight: var(--semi-bold);
+  text-decoration: none;
+}
+
+a.publication-title[href]:hover {
+  color: var(--primary);
+}
+
+.publication-authors {
+  color: var(--dark-gray);
+}
+
+.publication-venue {
+  color: var(--gray);
+  font-style: italic;
+}
+
+.publication-summary {
+  margin: 4px 0;
+  line-height: var(--compact);
+}
+
+.publication-links {
+  margin-top: 2px;
+  color: var(--gray);
+}
+
+.publication-links a {
+  text-decoration: none;
+}
+
+.publication-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .publication[data-figure] {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+/* when the Research page is filtered (?search=...), hide a section whose papers are all hidden */
+.publication-group:not(:has(.publication:not([style*="display: none"]))) {
+  display: none;
+}
+
+/*# sourceMappingURL=publication.css.map */

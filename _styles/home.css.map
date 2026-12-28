@@ -1,0 +1,1 @@
+{"version":3,"sourceRoot":"","sources":["home.scss"],"names":[],"mappings":"AACA;EACE;EACA;EACA;EACA;EACA;EACA","sourcesContent":["// row of buttons on the Home page (\"Get involved\")\n.home-links {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 10px;\n  margin: 20px 0 0 -5px;\n  text-align: left;\n}\n"],"file":"home.css"}

@@ -1,0 +1,747 @@
+.mlnote {
+  --rule: var(--light-gray);
+  --soft: #f6f8fb;
+  --card: var(--background);
+  --muted: var(--gray);
+  --good: #17643f;
+  --good-soft: #e3f3ea;
+  --bad: #9a3412;
+  --bad-soft: #fdeee4;
+  --note-soft: #fef9e7;
+  --bar-2: #b45309;
+  --bar-3: #64748b;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+[data-dark=true] .mlnote {
+  --soft: #1a1f26;
+  --good: #86d3aa;
+  --good-soft: #183327;
+  --bad: #f4ae88;
+  --bad-soft: #3a231a;
+  --note-soft: #2d2816;
+  --bar-2: #e0944a;
+  --bar-3: #8a96a8;
+}
+
+.mlnote .copy p,
+.mlnote .copy ol,
+.mlnote .copy ul {
+  margin: 0 0 1.25em;
+}
+.mlnote .copy li {
+  text-align: left;
+}
+.mlnote .copy .followup {
+  line-height: var(--spacing);
+}
+.mlnote .copy h3 {
+  margin: 40px 0 15px;
+}
+.mlnote .copy blockquote {
+  margin: 20px 0;
+  padding: 5px 20px;
+  border-left: solid 4px var(--rule);
+}
+.mlnote .copy small {
+  font-size: 0.8rem;
+}
+.mlnote .copy code {
+  padding: 2px 5px;
+  border-radius: var(--rounded);
+  background: var(--light-gray);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+.mlnote .copy pre {
+  max-width: 100%;
+  margin: 20px 0 25px;
+  padding: 20px;
+  border-radius: var(--rounded);
+  background: #2d2d2d;
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  tab-size: 4;
+  overflow: auto;
+}
+.mlnote .copy pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+.mlnote .copy pre a {
+  color: #9db7e8;
+}
+.mlnote .copy p.ref {
+  margin: 30px 0 0;
+  padding-top: 15px;
+  border-top: solid 1px var(--rule);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.mlnote .copy p.ref > em:first-child {
+  color: var(--text);
+  font-style: normal;
+  font-weight: var(--bold);
+}
+.mlnote .copy .table {
+  max-width: 100%;
+  margin: 20px 0 25px;
+  overflow: auto;
+}
+.mlnote .copy table {
+  width: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.mlnote .copy th,
+.mlnote .copy td {
+  padding: 10px 12px;
+  text-align: left;
+}
+.mlnote .copy th {
+  background: var(--soft);
+}
+.mlnote .copy figure {
+  max-width: 100%;
+  margin: 30px auto;
+  text-align: left;
+}
+.mlnote .copy .snap {
+  max-width: 100%;
+  padding: 12px 10px;
+  border: solid 1px var(--rule);
+  border-radius: var(--rounded);
+  background: #ffffff;
+  text-align: center;
+  cursor: zoom-in;
+  transition: border-color var(--transition);
+}
+.mlnote .copy .snap:hover {
+  border-color: var(--primary);
+}
+.mlnote .copy .snap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+}
+.mlnote .copy figcaption {
+  margin-top: 12px;
+  color: var(--dark-gray);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.mlnote .copy figcaption small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.mlnote .copy .heading,
+.mlnote .copy .exhead {
+  margin-bottom: 15px;
+  font-size: 1.05rem;
+  font-weight: var(--bold);
+}
+.mlnote .copy details {
+  margin: 20px 0;
+  background: var(--soft);
+  font-size: 0.95rem;
+}
+.mlnote .copy summary {
+  padding: 12px 15px;
+  color: var(--primary);
+  font-weight: var(--semi-bold);
+}
+.mlnote .copy details p {
+  margin: 15px 0;
+}
+.mlnote .copy details > figure {
+  margin: 15px auto;
+}
+.mlnote .copy button,
+.mlnote .copy select,
+.mlnote .copy textarea,
+.mlnote .copy input[type=number] {
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border: solid 1px var(--gray);
+  border-radius: var(--rounded);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.mlnote .copy button {
+  min-height: 40px;
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: var(--semi-bold);
+  transition: background var(--transition), color var(--transition);
+}
+.mlnote .copy button:hover:enabled {
+  background: var(--secondary);
+}
+.mlnote .copy button[aria-pressed=true],
+.mlnote .copy button[aria-pressed=true]:hover:enabled,
+.mlnote .copy button.primary {
+  background: var(--primary);
+  color: var(--background);
+}
+.mlnote .copy button.primary:hover:enabled {
+  background: var(--text);
+}
+.mlnote .copy button.quiet {
+  border-color: transparent;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mlnote .copy button:disabled {
+  border-color: var(--rule);
+  background: var(--light-gray);
+  color: var(--gray);
+  cursor: default;
+}
+.mlnote .copy input[type=range] {
+  min-width: 85px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.mlnote .copy :focus-visible {
+  outline: solid 3px #d97706;
+  outline-offset: 2px;
+}
+.mlnote .copy .exbox,
+.mlnote .copy .experiment {
+  padding: clamp(14px, 3vw, 22px);
+  border: solid 1px var(--rule);
+  border-top: solid 3px var(--primary);
+  border-radius: var(--rounded);
+  background: var(--soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mlnote .copy .exbox {
+  margin: 25px auto 30px;
+}
+.mlnote .copy .exbox [hidden],
+.mlnote .copy .exbox[hidden],
+.mlnote .copy .example[hidden],
+.mlnote .copy .exanswer:empty,
+.mlnote .copy .exrow:empty,
+.mlnote .copy .exsmall:empty {
+  display: none !important;
+}
+.mlnote .copy .exrow,
+.mlnote .copy .exkey,
+.mlnote .copy .exlabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.mlnote .copy .exrow {
+  margin: 12px 0 4px;
+}
+.mlnote .copy .exrow label {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+.mlnote .copy .exlabel {
+  justify-content: space-between;
+}
+.mlnote .copy .exbox input[type=range] {
+  display: block;
+  width: 100%;
+  min-height: 25px;
+  margin: 7px 0 13px;
+}
+.mlnote .copy .exbox select,
+.mlnote .copy .exbox textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 5px;
+  font-size: 1rem;
+}
+.mlnote .copy .exbox textarea {
+  resize: vertical;
+}
+.mlnote .copy .exanswer {
+  margin-top: 15px;
+  padding: 11px 14px;
+  border-left: solid 3px var(--primary);
+  background: var(--secondary);
+}
+.mlnote .copy .exsmall {
+  margin-top: 11px;
+  color: var(--dark-gray);
+  font-size: 0.85rem;
+}
+.mlnote .copy .excompare,
+.mlnote .copy .exfacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.mlnote .copy .excompare > div,
+.mlnote .copy .exfacts > div {
+  min-width: 0;
+  padding: 14px;
+  border: solid 1px var(--rule);
+  border-radius: var(--rounded);
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+.mlnote .copy .excompare {
+  margin: 25px 0 30px;
+  font-size: 0.95rem;
+}
+.mlnote .copy .excompare b,
+.mlnote .copy .exfacts b,
+.mlnote .copy .exshow {
+  display: block;
+}
+.mlnote .copy .excompare q {
+  display: block;
+  margin: 12px 0;
+  line-height: var(--spacing);
+}
+.mlnote .copy .exfacts button {
+  display: block;
+  margin: 10px 0 4px;
+}
+.mlnote .copy .excode {
+  padding: 12px;
+  border: solid 1px var(--rule);
+  border-radius: var(--rounded);
+  background: var(--card);
+}
+.mlnote .copy .excode code {
+  padding: 0;
+  background: none;
+  white-space: pre-wrap;
+}
+.mlnote .copy .exkey {
+  gap: 6px;
+  margin: 14px 0;
+}
+.mlnote .copy .exkey span {
+  padding: 4px 9px;
+  border: solid 1px var(--rule);
+  border-radius: var(--rounded);
+  background: var(--card);
+  font-family: var(--code);
+  font-size: 0.875rem;
+}
+.mlnote .copy .exkey .exgone {
+  border-color: currentColor;
+  background: var(--bad-soft);
+  color: var(--bad);
+  text-decoration: line-through;
+}
+.mlnote .copy .exbars {
+  margin: 15px 0;
+}
+.mlnote .copy .exbar {
+  display: grid;
+  grid-template-columns: 4em 1fr 4.5em;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0;
+}
+.mlnote .copy .exbar span:last-child {
+  text-align: right;
+}
+.mlnote .copy .extrack,
+.mlnote .copy .extrack i {
+  display: block;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--light-gray);
+}
+.mlnote .copy .extrack i {
+  background: var(--primary);
+}
+.mlnote .copy .exbar:nth-child(2) i {
+  background: var(--bar-2);
+}
+.mlnote .copy .exbar:nth-child(3) i {
+  background: var(--bar-3);
+}
+.mlnote .copy .expairs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--card);
+  font-size: 0.875rem;
+}
+.mlnote .copy .expairs > * {
+  padding: 8px 6px;
+  border-bottom: solid 1px var(--rule);
+}
+.mlnote .copy .expairs .exfix {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.mlnote .copy .expairs .exlost {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.mlnote .copy .trial .strip,
+.mlnote .copy .trial .paper,
+.mlnote .copy .trial .balloon {
+  margin: 12px 0;
+  padding: 11px 14px;
+  border: solid 1px var(--rule);
+  border-radius: var(--rounded);
+  background: var(--card);
+}
+.mlnote .copy .trial .paper {
+  background: var(--note-soft);
+}
+.mlnote .copy .trial .balloon {
+  width: fit-content;
+  max-width: 92%;
+  margin: 9px auto 9px 0;
+  border-radius: 12px 12px 12px 2px;
+}
+.mlnote .copy .trial .balloon.mine {
+  margin: 9px 0 9px auto;
+  border-radius: 12px 12px 2px 12px;
+  background: var(--secondary);
+}
+.mlnote .copy .trial .balloon strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--dark-gray);
+  font-size: 0.8rem;
+}
+.mlnote .copy .trial .sheet,
+.mlnote .copy .trial .report {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.mlnote .copy .trial label {
+  display: block;
+  min-width: 0;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: var(--semi-bold);
+}
+.mlnote .copy .trial .sheet label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+}
+.mlnote .copy .trial .report {
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+.mlnote .copy .trial .factline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 7px 0;
+  border: solid var(--rule);
+  border-width: 1px 0;
+  font-size: 0.875rem;
+}
+.mlnote .copy .trial button {
+  text-align: left;
+}
+.mlnote .copy .trial .exanswer {
+  white-space: pre-line;
+}
+.mlnote .copy .trial .pickrows {
+  display: grid;
+  gap: 5px;
+}
+.mlnote .copy .trial .pickrows button {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 5px;
+}
+.mlnote .copy .trial .pickrows button span:last-child {
+  font-size: 0.8rem;
+  font-weight: var(--regular);
+}
+.mlnote .copy .trial figcaption {
+  padding-top: 10px;
+  border-top: solid 1px var(--rule);
+}
+.mlnote .copy .trial details {
+  background: var(--card);
+}
+.mlnote .copy .tools,
+.mlnote .copy .keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 0.9rem;
+}
+.mlnote .copy .tools label {
+  font-weight: var(--semi-bold);
+}
+.mlnote .copy .tools label > * {
+  margin-left: 6px;
+}
+.mlnote .copy .tools input[type=number] {
+  width: 80px;
+}
+.mlnote .copy .tools input[type=range] {
+  flex: 1;
+}
+.mlnote .copy .keys {
+  gap: 4px 18px;
+  font-size: 0.8rem;
+}
+.mlnote .copy .keys b {
+  font-size: 1.1rem;
+  vertical-align: -1px;
+}
+.mlnote .copy .plots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0 11px;
+}
+.mlnote .copy .plots > div {
+  min-width: 0;
+  text-align: center;
+}
+.mlnote .copy .plots strong {
+  color: var(--dark-gray);
+  font-size: 0.8rem;
+  font-weight: var(--semi-bold);
+}
+.mlnote .copy .plots svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 5px auto;
+  border-radius: var(--rounded);
+  background: #ffffff;
+  overflow: hidden;
+}
+.mlnote .copy .plots .global {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.mlnote .copy .audit {
+  margin-top: 11px;
+  padding: 13px 16px;
+  border-radius: var(--rounded);
+  background: var(--secondary);
+}
+.mlnote .copy .hist {
+  margin: 18px 0;
+  padding-bottom: 10px;
+  border-bottom: solid 1px var(--rule);
+}
+.mlnote .copy .histhead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.mlnote .copy .hist .r {
+  display: grid;
+  grid-template-columns: 1.45em 1fr 2.5em;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.mlnote .copy .hist .r span {
+  display: block;
+  height: 12px;
+  background: var(--primary);
+}
+.mlnote .copy .barline {
+  max-width: 590px;
+}
+.mlnote .copy .pairscores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 17px 0 10px;
+}
+.mlnote .copy .pairscores span {
+  padding: 11px 2px;
+  border-radius: var(--rounded);
+  background: var(--secondary);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.mlnote .copy .pairscores b {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: var(--bold);
+  line-height: 1.4;
+}
+.mlnote .copy .pairscores .fix {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.mlnote .copy .pairscores .mistake {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.mlnote .copy .gain {
+  margin-top: 12px;
+  font-weight: var(--bold);
+}
+.mlnote .copy #lost {
+  width: 23px;
+  font-weight: var(--bold);
+}
+.mlnote .copy [style*=system-ui] {
+  font-family: var(--body) !important;
+}
+.mlnote .copy [style*=monospace] {
+  font-family: var(--code) !important;
+}
+.mlnote .copy [style*="color:#526578"] {
+  color: var(--muted) !important;
+}
+.mlnote .copy [style*="color:#233b53"],
+.mlnote .copy [style*="color:#263e51"] {
+  color: var(--text) !important;
+}
+
+[data-dark=true] .mlnote .keys {
+  padding: 6px 12px;
+  border-radius: var(--rounded);
+  background: #f6f9fc;
+  color: #1b1f24;
+}
+
+#zoom {
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: 12px;
+  border: none;
+  border-radius: var(--rounded);
+  background: #ffffff;
+  overflow: auto;
+}
+#zoom::backdrop {
+  background: rgba(15, 23, 42, 0.8156862745);
+}
+#zoom div {
+  width: fit-content;
+  margin-top: 5px;
+}
+#zoom img {
+  display: block;
+  max-width: unset;
+  max-height: unset;
+  height: auto;
+  cursor: zoom-out;
+}
+#zoom button {
+  position: sticky;
+  top: 1px;
+  left: 3px;
+  z-index: 1;
+  padding: 7px 12px;
+  border: solid 1px #1e3a8a;
+  border-radius: var(--rounded);
+  background: #ffffff;
+  color: #1e3a8a;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--semi-bold);
+}
+
+.post-related {
+  max-width: 760px;
+  margin: 30px auto 0;
+  padding: 15px 20px;
+  border-radius: var(--rounded);
+  background: var(--secondary);
+}
+
+.js .mlnote .nojs {
+  display: none;
+}
+
+html:not(.js) .mlnote .copy :is(.tools, .example, .onlyjs) {
+  display: none;
+}
+
+html:not(.js) .mlnote .copy .snap {
+  cursor: auto;
+}
+
+@media screen {
+  .mlnote .weight-lab:not([hidden]) + figure {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .mlnote .copy .plots {
+    grid-template-columns: 1fr;
+  }
+  .mlnote .copy .plots svg {
+    max-width: 285px;
+  }
+  .mlnote .copy .pairscores {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mlnote .copy .trial .sheet,
+  .mlnote .copy .trial .report {
+    grid-template-columns: 1fr;
+  }
+  .mlnote .copy .trial .exrow button {
+    flex-grow: 1;
+    text-align: center;
+  }
+  .mlnote .copy .snap {
+    padding: 10px 5px;
+  }
+  .mlnote .copy pre {
+    padding: 15px;
+    font-size: 0.8rem;
+  }
+  .mlnote .copy th,
+  .mlnote .copy td {
+    padding: 8px;
+  }
+}
+@media print {
+  .mlnote .copy :is(.exbox, .tools, .nojs),
+  .mlnote .copy details:not([open]),
+  #zoom {
+    display: none !important;
+  }
+  .mlnote .copy :is(figure, pre, .table) {
+    break-inside: avoid;
+  }
+}
+
+/*# sourceMappingURL=article.css.map */

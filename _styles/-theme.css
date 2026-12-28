@@ -1,0 +1,44 @@
+[data-dark=false] {
+  --primary: #1e3a8a;
+  --secondary: #e8edf7;
+  --text: #1b1f24;
+  --background: #ffffff;
+  --background-alt: #ffffff;
+  --light-gray: #e5e7eb;
+  --gray: #6b7280;
+  --dark-gray: #374151;
+  --overlay: #0f172a14;
+}
+
+[data-dark=true] {
+  --primary: #9db7e8;
+  --secondary: #1e2b45;
+  --text: #e8eaed;
+  --background: #121417;
+  --background-alt: #121417;
+  --light-gray: #2f3640;
+  --gray: #8a919c;
+  --dark-gray: #c3c8cf;
+  --overlay: #ffffff10;
+}
+
+:root {
+  --title: "Literata", serif;
+  --heading: "Inter", sans-serif;
+  --body: "Inter", sans-serif;
+  --code: "Roboto Mono", monospace;
+  --large: 1.15rem;
+  --xl: 1.3rem;
+  --xxl: 2rem;
+  --thin: 300;
+  --regular: 400;
+  --semi-bold: 500;
+  --bold: 600;
+  --spacing: 1.75;
+  --compact: 1.45;
+  --rounded: 4px;
+  --shadow: 0 1px 2px 0 var(--overlay), 0 0 0 1px var(--light-gray);
+  --transition: 0.2s ease;
+}
+
+/*# sourceMappingURL=-theme.css.map */

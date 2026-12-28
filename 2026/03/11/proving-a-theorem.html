@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!--
+  put your analytics (e.g. Google Analytics) tracking code here
+-->
+
+  <!--
+  put your search engine verification (e.g. Google Search Console) tag here
+-->
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>A Perfectly Good Proof of the Wrong Thing</title>
+
+<link rel="icon" href="/mlwebsite/images/icon.png">
+
+<meta name="title" content="A Perfectly Good Proof of the Wrong Thing">
+<meta name="description" content="The three-letter proof that works for n + 0 in Lean stops working for 0 + n. There’s a clue in the way addition is defined in Lean.">
+
+<meta property="og:title" content="A Perfectly Good Proof of the Wrong Thing">
+
+<meta property="og:description" content="The three-letter proof that works for n + 0 in Lean stops working for 0 + n. There’s a clue in the way addition is defined in Lean.">
+<meta property="og:url" content="https://edisonly1.github.io/mlwebsite/2026/03/11/proving-a-theorem.html">
+<meta property="og:image" content="">
+<meta property="og:locale" content="en_US">
+
+<meta property="twitter:title" content="A Perfectly Good Proof of the Wrong Thing">
+<meta property="twitter:description" content="The three-letter proof that works for n + 0 in Lean stops working for 0 + n. There’s a clue in the way addition is defined in Lean.">
+<meta property="twitter:url" content="https://edisonly1.github.io/mlwebsite/2026/03/11/proving-a-theorem.html">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:image" content="">
+
+
+  <meta name="author" content="Edison Yang">
+  <meta property="og:type" content="article">
+  <meta property="og:updated_time" content="2026-03-11T00:00:00-04:00">
+  <meta property="article:published_time" content="2026-03-11T00:00:00-04:00">
+  <meta property="article:modified_time" content="2026-03-11T00:00:00-04:00">
+  <meta name="revised" content="2026-03-11T00:00:00-04:00">
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "BlogPosting",
+      "author": { "@type": "Person", "name": "Edison Yang" },
+      "datePublished": "2026-03-11T00:00:00-04:00",
+      "dateModified": "2026-03-11T00:00:00-04:00",
+    
+    "name": "A Perfectly Good Proof of the Wrong Thing",
+    "description": "The three-letter proof that works for n + 0 in Lean stops working for 0 + n. There’s a clue in the way addition is defined in Lean.",
+    "headline": "A Perfectly Good Proof of the Wrong Thing",
+    "publisher": {
+      "@type": "Organization",
+      "logo": { "@type": "ImageObject", "url": "/mlwebsite/images/icon.png" }
+    },
+    "url": "https://edisonly1.github.io/mlwebsite/2026/03/11/proving-a-theorem.html"
+  }
+</script>
+
+<link rel="alternate" type="application/rss+xml" href="https://edisonly1.github.io/mlwebsite/feed.xml">
+
+  <!-- Google Fonts -->
+<!-- automatically get url from fonts used in theme file -->
+
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?display=swap&&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Literata:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600" rel="stylesheet">
+
+<!-- Font Awesome icons (load asynchronously due to size) -->
+
+<link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
+<noscript>
+  <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
+</noscript>
+
+  <!-- third party styles -->
+<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
+<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
+
+<!-- include all sass in styles folder -->
+
+
+  
+    <link href="/mlwebsite/_styles/-theme.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/alert.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/all.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/anchor.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/article.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/background.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/body.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/bold.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/button.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/card.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/checkbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/citation.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/code.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/cols.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/dark-toggle.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/details.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/feature.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/figure.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/float.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/font.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/footer.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/form.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/grid.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/header.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/heading.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/highlight.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/home.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/icon.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/image.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/link.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/list.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/main.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/member-interests.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/news.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/paragraph.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/portrait.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-excerpt.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-nav.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/project.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/publication.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/quote.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/rule.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-box.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/section.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/table.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tags.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/textbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tooltip.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/util.css" rel="stylesheet">
+  
+
+
+<!-- include all css in styles folder -->
+
+
+
+  <!-- third party scripts -->
+<script src="https://unpkg.com/@popperjs/core@2" defer></script>
+<script src="https://unpkg.com/tippy.js@6" defer></script>
+<script src="https://unpkg.com/mark.js@8" defer></script>
+
+<!-- include all js in scripts folder -->
+
+
+  <script src="/mlwebsite/_scripts/anchors.js"></script>
+
+  <script src="/mlwebsite/_scripts/article.js"></script>
+
+  <script src="/mlwebsite/_scripts/dark-mode.js"></script>
+
+  <script src="/mlwebsite/_scripts/fetch-tags.js"></script>
+
+  <script src="/mlwebsite/_scripts/search.js"></script>
+
+  <script src="/mlwebsite/_scripts/site-search.js"></script>
+
+  <script src="/mlwebsite/_scripts/table-wrap.js"></script>
+
+  <script src="/mlwebsite/_scripts/tooltip.js"></script>
+
+
+</head>
+
+  <body>
+    
+
+
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('')" data-no-home>
+  
+
+  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
+
+  <nav>
+    
+    
+    
+    
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/" data-tooltip="Home">
+          Home
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/blog/" data-tooltip="Technical articles, research notes and paper discussions" aria-current="page">
+          Blog
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/people/" data-tooltip="Members, affiliations and research interests">
+          People
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/join/" data-tooltip="How to get involved">
+          Join Us
+        </a>
+      
+    
+  </nav>
+</header>
+
+    <main>
+      <!--
+  modify main content of page:
+  - add section breaks
+  - attach section properties
+  - filter out blank sections
+-->
+
+
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="1">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size>1</size>
+-->
+
+
+<h1 class="center">A Perfectly Good Proof of the Wrong Thing</h1>
+
+<div class="post-info">
+  
+    
+    
+      
+      
+        
+
+
+
+
+
+<div class="portrait-wrapper">
+  <a href="/mlwebsite/members/edison-yang.html" class="portrait" data-style="tiny" aria-label="Edison Yang">
+    
+      <span class="portrait-name">
+        Edison Yang
+      </span>
+    
+
+    
+      <span class="portrait-description">
+        Student Organizer
+      </span>
+    
+
+    
+      <span class="portrait-affiliation">
+        Lambert High School
+      </span>
+    
+  </a>
+</div>
+
+      
+    
+  
+
+  
+  
+
+  
+    <span data-tooltip="Originally published on">
+      <i class="icon fa-regular fa-calendar"></i>
+      <span>March 11, 2026</span>
+    </span>
+  
+
+  
+</div>
+
+
+  
+
+
+  <div class="tags">
+    
+      <a href='/mlwebsite/blog?search="tag:%20proofgate"' class="tag" data-tooltip='Show items with the tag "proofgate"'>
+        proofgate
+      </a>
+    
+      <a href='/mlwebsite/blog?search="tag:%20lean-primer"' class="tag" data-tooltip='Show items with the tag "lean-primer"'>
+        lean-primer
+      </a>
+    
+  </div>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<section class="mlnote">
+<div class="copy">
+<p>Let’s start by proving that adding zero to a whole number leaves it unchanged. If this were a homework assignment I’d have to be a little more specific about which side to put the zero on, since the shortest proof I know in Lean works for one of the two orders.</p>
+<p><strong>Assigned</strong>   <code>0 + n = n</code><br><strong>Submitted</strong>   <code>n + 0 = n</code></p>
+<p>In Lean, the program we use to check proofs, the student’s submission would look something like this. Read <code>n : Nat</code> as “let n be any whole number.” Everything up to <code>:=</code> is the claim, and what follows is the proof.</p>
+<pre class="lean"><code>example (n : Nat) : n + 0 = n := by
+  rfl</code></pre>
+<p>Try moving the zero over to the left and see what happens to the proof. Both equations are true, so it takes a little poking around to see why <code>rfl</code>, which asks Lean to reduce both sides until they look the same, works for one of them.</p>
+<p>As it happens, the first thing Lean looks at when adding two numbers is the <em>second</em> number. With <code>n + 0</code> it can return <code>n</code> right away. With <code>0 + n</code> it has to wait until it knows whether <code>n</code> is zero or the next number after something else. Fortunately somebody’s already proved the general case and put it in the library under <code>Nat.zero_add</code>.</p>
+<pre class="lean"><code>example (n : Nat) : 0 + n = n := by
+  exact Nat.zero_add n</code></pre>
+<p>When an AI turns a math problem into Lean, we start by checking which equation it proved. Here, swapping the two sides of the addition gives another true statement. In the next example we can <a href="/mlwebsite/2026/04/04/missing-premise.html">try a particular number</a> and watch the translation fall apart.</p>
+<p>You can put a conjecture into Lean long before you know how to prove it. This is how the Riemann hypothesis came up in <a href="https://leanprover-community.github.io/archive/stream/287929-mathlib4/topic/Statements.20of.20conjectures.20%28without.20a.20sorry%29.html">a discussion about what belongs in Lean’s math library</a>. Anyone writing a proof that begins “Assume the Riemann hypothesis” could refer to the same definition, which also gives anyone checking a future proof a statement to compare it with.</p>
+<p><em>Update, December 20, 2026.</em> On November 20, Levent Alpöge announced a proof of the Riemann hypothesis formally verified in Lean. The <a href="https://math.mit.edu/~drew/grh/">verification notes</a> list the statement from Lean’s math library alongside the authors’ version and show how the two agree.</p>
+<p class="ref"><em>Paper</em> · <em>ProofGate: A Reproducible Audit of Faithfulness, Alignment, and Vacuity in State-of-the-Art Lean Theorem Provers</em>.</p>
+</div>
+</section>
+
+
+
+
+  
+  
+    <p class="post-related">
+      <strong>From the same study</strong> ·
+      <a href="/mlwebsite/2026/04/04/missing-premise.html">The Three Words That Change a Math Problem</a>
+    </p>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<div class="post-nav">
+  <span>
+    
+      <i class="icon fa-solid fa-angle-left"></i> Previous post<br>
+      <a href="/mlwebsite/2026/02/22/darwin-godel-machine.html">
+        The Trouble with an AI’s Best Score
+      </a>
+    
+  </span>
+  <span>
+    
+      Next post <i class="icon fa-solid fa-angle-right"></i><br>
+      <a href="/mlwebsite/2026/04/04/missing-premise.html">
+        The Three Words That Change a Math Problem
+      </a>
+    
+  </span>
+</div>
+  </section>
+
+
+    </main>
+    
+
+
+<footer class="background" style="--image: url('')" data-size="wide">
+  <!--
+    <div>
+      Extra details like contact info or address
+    </div>
+  -->
+
+  <div>
+    
+      
+      
+      
+
+
+
+  <div class="button-wrapper">
+    <a class="button" href="mailto:edisonly2200@gmail.com" data-tooltip="Email" data-style="bare" aria-label="Email">
+      <i class="icon fa-solid fa-envelope"></i>
+      
+    </a>
+  </div>
+
+
+    
+  </div>
+
+  <div>
+    © 2026
+    
+      |   Built with
+    <a href="https://github.com/greenelab/lab-website-template">
+      Lab Website Template
+    </a>
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>

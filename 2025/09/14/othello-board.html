@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!--
+  put your analytics (e.g. Google Analytics) tracking code here
+-->
+
+  <!--
+  put your search engine verification (e.g. Google Search Console) tag here
+-->
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Reading an Othello Board the Model Never Saw</title>
+
+<link rel="icon" href="/mlwebsite/images/icon.png">
+
+<meta name="title" content="Reading an Othello Board the Model Never Saw">
+<meta name="description" content="An Othello program learned to predict the next move from a list of previous moves. Researchers found they could also read off the colors of individual squares, once they worked out whose turn it was.">
+
+<meta property="og:title" content="Reading an Othello Board the Model Never Saw">
+
+<meta property="og:description" content="An Othello program learned to predict the next move from a list of previous moves. Researchers found they could also read off the colors of individual squares, once they worked out whose turn it was.">
+<meta property="og:url" content="https://edisonly1.github.io/mlwebsite/2025/09/14/othello-board.html">
+<meta property="og:image" content="">
+<meta property="og:locale" content="en_US">
+
+<meta property="twitter:title" content="Reading an Othello Board the Model Never Saw">
+<meta property="twitter:description" content="An Othello program learned to predict the next move from a list of previous moves. Researchers found they could also read off the colors of individual squares, once they worked out whose turn it was.">
+<meta property="twitter:url" content="https://edisonly1.github.io/mlwebsite/2025/09/14/othello-board.html">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:image" content="">
+
+
+  <meta name="author" content="Edison Yang">
+  <meta property="og:type" content="article">
+  <meta property="og:updated_time" content="2025-09-14T00:00:00-04:00">
+  <meta property="article:published_time" content="2025-09-14T00:00:00-04:00">
+  <meta property="article:modified_time" content="2025-09-14T00:00:00-04:00">
+  <meta name="revised" content="2025-09-14T00:00:00-04:00">
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "BlogPosting",
+      "author": { "@type": "Person", "name": "Edison Yang" },
+      "datePublished": "2025-09-14T00:00:00-04:00",
+      "dateModified": "2025-09-14T00:00:00-04:00",
+    
+    "name": "Reading an Othello Board the Model Never Saw",
+    "description": "An Othello program learned to predict the next move from a list of previous moves. Researchers found they could also read off the colors of individual squares, once they worked out whose turn it was.",
+    "headline": "Reading an Othello Board the Model Never Saw",
+    "publisher": {
+      "@type": "Organization",
+      "logo": { "@type": "ImageObject", "url": "/mlwebsite/images/icon.png" }
+    },
+    "url": "https://edisonly1.github.io/mlwebsite/2025/09/14/othello-board.html"
+  }
+</script>
+
+<link rel="alternate" type="application/rss+xml" href="https://edisonly1.github.io/mlwebsite/feed.xml">
+
+  <!-- Google Fonts -->
+<!-- automatically get url from fonts used in theme file -->
+
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?display=swap&&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Literata:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600" rel="stylesheet">
+
+<!-- Font Awesome icons (load asynchronously due to size) -->
+
+<link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
+<noscript>
+  <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
+</noscript>
+
+  <!-- third party styles -->
+<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
+<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
+
+<!-- include all sass in styles folder -->
+
+
+  
+    <link href="/mlwebsite/_styles/-theme.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/alert.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/all.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/anchor.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/article.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/background.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/body.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/bold.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/button.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/card.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/checkbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/citation.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/code.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/cols.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/dark-toggle.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/details.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/feature.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/figure.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/float.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/font.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/footer.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/form.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/grid.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/header.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/heading.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/highlight.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/home.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/icon.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/image.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/link.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/list.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/main.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/member-interests.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/news.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/paragraph.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/portrait.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-excerpt.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-nav.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/project.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/publication.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/quote.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/rule.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-box.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/section.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/table.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tags.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/textbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tooltip.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/util.css" rel="stylesheet">
+  
+
+
+<!-- include all css in styles folder -->
+
+
+
+  <!-- third party scripts -->
+<script src="https://unpkg.com/@popperjs/core@2" defer></script>
+<script src="https://unpkg.com/tippy.js@6" defer></script>
+<script src="https://unpkg.com/mark.js@8" defer></script>
+
+<!-- include all js in scripts folder -->
+
+
+  <script src="/mlwebsite/_scripts/anchors.js"></script>
+
+  <script src="/mlwebsite/_scripts/article.js"></script>
+
+  <script src="/mlwebsite/_scripts/dark-mode.js"></script>
+
+  <script src="/mlwebsite/_scripts/fetch-tags.js"></script>
+
+  <script src="/mlwebsite/_scripts/search.js"></script>
+
+  <script src="/mlwebsite/_scripts/site-search.js"></script>
+
+  <script src="/mlwebsite/_scripts/table-wrap.js"></script>
+
+  <script src="/mlwebsite/_scripts/tooltip.js"></script>
+
+
+</head>
+
+  <body>
+    
+
+
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('')" data-no-home>
+  
+
+  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
+
+  <nav>
+    
+    
+    
+    
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/" data-tooltip="Home">
+          Home
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/blog/" data-tooltip="Technical articles, research notes and paper discussions" aria-current="page">
+          Blog
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/people/" data-tooltip="Members, affiliations and research interests">
+          People
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/join/" data-tooltip="How to get involved">
+          Join Us
+        </a>
+      
+    
+  </nav>
+</header>
+
+    <main>
+      <!--
+  modify main content of page:
+  - add section breaks
+  - attach section properties
+  - filter out blank sections
+-->
+
+
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="1">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size>1</size>
+-->
+
+
+<h1 class="center">Reading an Othello Board the Model Never Saw</h1>
+
+<div class="post-info">
+  
+    
+    
+      
+      
+        
+
+
+
+
+
+<div class="portrait-wrapper">
+  <a href="/mlwebsite/members/edison-yang.html" class="portrait" data-style="tiny" aria-label="Edison Yang">
+    
+      <span class="portrait-name">
+        Edison Yang
+      </span>
+    
+
+    
+      <span class="portrait-description">
+        Student Organizer
+      </span>
+    
+
+    
+      <span class="portrait-affiliation">
+        Lambert High School
+      </span>
+    
+  </a>
+</div>
+
+      
+    
+  
+
+  
+  
+
+  
+    <span data-tooltip="Originally published on">
+      <i class="icon fa-regular fa-calendar"></i>
+      <span>September 14, 2025</span>
+    </span>
+  
+
+  
+</div>
+
+
+  
+
+
+  <div class="tags">
+    
+      <a href='/mlwebsite/blog?search="tag:%20independent-notes"' class="tag" data-tooltip='Show items with the tag "independent-notes"'>
+        independent-notes
+      </a>
+    
+      <a href='/mlwebsite/blog?search="tag:%20reading-note"' class="tag" data-tooltip='Show items with the tag "reading-note"'>
+        reading-note
+      </a>
+    
+  </div>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<section class="mlnote">
+<div class="copy">
+<p>A single move can flip a whole row of discs in Othello, which means that a square you played on five minutes ago might have changed hands several times since. It’s a good game to try playing blindfolded if you want to get a feel for what a computer has to keep track of when all you give it is a list of moves.</p>
+<p>You can do something similar with Othello-GPT. You give it the moves played so far and it tries to predict the next one. What the researchers wanted to know was how much of the board they could read off the numbers the model was using to make that prediction.</p>
+<p>In Othello you capture a line of your opponent’s discs by trapping them between two of yours. As Black plays c4, watch the two squares immediately to its right, d4 and e4. Which disc changes color? Now try the same question with the labels “mine” and “theirs,” where “mine” belongs to whoever plays next.</p>
+<figure style="max-width:600px"><div class="snap"><img src="/mlwebsite/images/blog/board.svg" alt="The disc on d4 flips from white to black. Since the turn also changes, d4 remains an opponent disc in both positions." decoding="async"></div>
+<figcaption>Watch d4 as the turn passes from Black to White. The disc on that square belongs to the opponent in both positions.<small>The central six squares</small></figcaption></figure>
+<p>As far as Black is concerned, the white disc on d4 is “theirs.” By the time White gets a turn the disc is black, so from White’s point of view it’s still “theirs.”</p>
+<p>The one on e4 goes from “mine” to “theirs” without anybody touching it.</p>
+<p>To see how much of the board they could recover, the researchers trained a second program to predict the contents of each square from Othello-GPT’s internal numbers. Neel Nanda <a href="https://www.neelnanda.io/mechanistic-interpretability/othello">tried changing the labels</a> from black and white to “mine” and “theirs.” With those labels, a simple weighted sum of the numbers worked well.</p>
+<p>To see why this is a convenient way to keep track of a game, look at what makes c4 legal along this row. Black needs a white disc followed by a black one, and White would need the colors in the opposite order. Either player can use the rule “theirs, mine.”</p>
+<div class="followup" data-demonstration="4">
+<p style="font-size:inherit;line-height:inherit">Suppose you’re back in the other room and you miss Black’s opening move. You hear White play c3. A move later somebody shows you the board. Can you work out what you missed?</p>
+<div role="img" aria-label="Two sequences of moves shown from left to right. Black plays c4 first in the upper row and d3 first below. After three moves the boards match." style="display:grid;grid-template-columns:repeat(3,1fr);max-width:420px;gap:10px 7%;margin:16px auto">
+<div style="min-width:0">
+<div style="font:600 14px system-ui;text-align:center;padding:4px 0;color:#233b53">1. c4</div>
+<div style="background:#20765e;display:grid;grid-template-columns:repeat(3,1fr);border-radius:4px;padding:2px;gap:1px">
+<span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;box-shadow:inset 0 0 0 2px #ffce78;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span>
+</div>
+</div>
+<div style="min-width:0">
+<div style="font:600 14px system-ui;text-align:center;padding:4px 0;color:#233b53">2. c3</div>
+<div style="background:#20765e;display:grid;grid-template-columns:repeat(3,1fr);border-radius:4px;padding:2px;gap:1px">
+<span style="display:grid;place-items:center;aspect-ratio:1;box-shadow:inset 0 0 0 2px #ffce78;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span>
+</div>
+</div>
+<div style="min-width:0">
+<div style="font:600 14px system-ui;text-align:center;padding:4px 0;color:#233b53">3. d3</div>
+<div style="background:#20765e;display:grid;grid-template-columns:repeat(3,1fr);border-radius:4px;padding:2px;gap:1px">
+<span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;box-shadow:inset 0 0 0 2px #ffce78;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span>
+</div>
+</div>
+<div style="min-width:0">
+<div style="font:600 14px system-ui;text-align:center;padding:4px 0;color:#233b53">1. d3</div>
+<div style="background:#20765e;display:grid;grid-template-columns:repeat(3,1fr);border-radius:4px;padding:2px;gap:1px">
+<span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;box-shadow:inset 0 0 0 2px #ffce78;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span>
+</div>
+</div>
+<div style="min-width:0">
+<div style="font:600 14px system-ui;text-align:center;padding:4px 0;color:#233b53">2. c3</div>
+<div style="background:#20765e;display:grid;grid-template-columns:repeat(3,1fr);border-radius:4px;padding:2px;gap:1px">
+<span style="display:grid;place-items:center;aspect-ratio:1;box-shadow:inset 0 0 0 2px #ffce78;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span>
+</div>
+</div>
+<div style="min-width:0">
+<div style="font:600 14px system-ui;text-align:center;padding:4px 0;color:#233b53">3. c4</div>
+<div style="background:#20765e;display:grid;grid-template-columns:repeat(3,1fr);border-radius:4px;padding:2px;gap:1px">
+<span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;box-shadow:inset 0 0 0 2px #ffce78;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#172d3c"></span></span><span style="display:grid;place-items:center;aspect-ratio:1;"><span style="display:block;width:78%;aspect-ratio:1;border-radius:50%;background:#fffaf0"></span></span>
+</div>
+</div>
+</div>
+<p>Follow each row from left to right, using the gold outline to spot the latest move. Black plays c4 and d3 in opposite orders, and by the third move the boards are identical, leaving White the same two choices, c5 and e3.</p>
+<details class="worked extra"><summary>How soon can two openings reach the same board?</summary><p>Counting every legal sequence from the standard starting position, the first overlap comes on move three. Rotating or reflecting a board counts as a different position unless every disc already matches.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr>
+<th>Moves</th>
+<th>Sequences</th>
+<th>Different boards</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>3</td>
+<td>56</td>
+<td>54</td>
+</tr>
+<tr>
+<td>4</td>
+<td>244</td>
+<td>236</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rules give White the same options after both openings. Would a model trained on tournament games give c5 the same odds either way?</p>
+<pre class="python"><code>from collections import defaultdict
+from itertools import product
+
+directions = set(product((-1, 0, 1), repeat=2)) - {(0, 0)}
+start = {(4, 4): -1, (5, 5): -1, (4, 5): 1, (5, 4): 1}
+
+def moves(board, turn):
+    for x,y in product(range(1,9),repeat=2):
+        if (x,y) in board:
+            continue
+        flips = []
+        for dx,dy in directions:
+            i,j = x+dx, y+dy
+            trail = []
+            while board.get((i,j)) == -turn:
+                trail.append((i,j))
+                i,j = i+dx, j+dy
+            if board.get((i,j)) == turn:
+                flips.extend(trail)
+        if flips:
+            after = board.copy()
+            for p in flips+[(x,y)]:
+                after[p] = turn
+            yield ' abcdefgh'[x] + str(y), after
+
+states = [('', start)]
+for depth in range(1,5):
+    turn = (-1)**(depth+1)
+    states = [((seq+' '+name).strip(), after) for seq, board in states
+              for name, after in moves(board, turn)]
+    groups = defaultdict(list)
+    for seq, board in states:
+        groups[tuple(sorted(board.items()))].append(seq)
+    print(depth, 'moves:', len(states), 'openings,', len(groups),'boards')
+    for board, group in groups.items():
+        if len(group)&gt;1 and 'c4' in group[0] and depth==3:
+            print(group, 'legal replies:', [m for m,_ in moves(dict(board),-turn)])</code></pre>
+<small style="display:block;margin-top:1em;color:#526578;font:13px system-ui">Enumeration of legal openings</small></details>
+</div>
+<p>You can also learn something about a player by giving it an awkward move to play from. <a href="https://papers.nips.cc/paper_files/paper/2024/file/2f6a6317bada76b26a4f61bb70a7db59-Paper-Conference.pdf">Vafa and his coauthors</a> tried the legal move the model thought least likely, then let it carry on. A model trained on computer-generated games had an easier time finishing a legal game than one trained on championship games.</p>
+<p class="ref"><em>Reading</em> · <a href="https://arxiv.org/abs/2210.13382">Li et al. on Othello-GPT</a> and <a href="https://www.neelnanda.io/mechanistic-interpretability/othello">Nanda’s follow-up</a>.</p>
+</div>
+</section>
+
+
+
+
+  
+  
+    <p class="post-related">
+      <strong>Related note</strong> ·
+      <a href="/mlwebsite/2026/05/24/editing-facts.html">Moving the Eiffel Tower to Rome, One Fact at a Time</a>
+    </p>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<div class="post-nav">
+  <span>
+    
+      <i class="icon fa-solid fa-angle-left"></i> Previous post<br>
+      <a href="/mlwebsite/2025/08/09/random-clusters.html">
+        The Two Dots That Stayed Together
+      </a>
+    
+  </span>
+  <span>
+    
+      Next post <i class="icon fa-solid fa-angle-right"></i><br>
+      <a href="/mlwebsite/2025/10/21/position-information.html">
+        Reading Maya’s Call Log
+      </a>
+    
+  </span>
+</div>
+  </section>
+
+
+    </main>
+    
+
+
+<footer class="background" style="--image: url('')" data-size="wide">
+  <!--
+    <div>
+      Extra details like contact info or address
+    </div>
+  -->
+
+  <div>
+    
+      
+      
+      
+
+
+
+  <div class="button-wrapper">
+    <a class="button" href="mailto:edisonly2200@gmail.com" data-tooltip="Email" data-style="bare" aria-label="Email">
+      <i class="icon fa-solid fa-envelope"></i>
+      
+    </a>
+  </div>
+
+
+    
+  </div>
+
+  <div>
+    © 2026
+    
+      |   Built with
+    <a href="https://github.com/greenelab/lab-website-template">
+      Lab Website Template
+    </a>
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>

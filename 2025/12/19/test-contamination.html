@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!--
+  put your analytics (e.g. Google Analytics) tracking code here
+-->
+
+  <!--
+  put your search engine verification (e.g. Google Search Console) tag here
+-->
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Has the Model Seen the Test Before?</title>
+
+<link rel="icon" href="/mlwebsite/images/icon.png">
+
+<meta name="title" content="Has the Model Seen the Test Before?">
+<meta name="description" content="If we are trying to predict how a question about a train leaving Chicago ends, we don’t need a copy of the exam. Guessing that the next question is about neon takes a little more explaining.">
+
+<meta property="og:title" content="Has the Model Seen the Test Before?">
+
+<meta property="og:description" content="If we are trying to predict how a question about a train leaving Chicago ends, we don’t need a copy of the exam. Guessing that the next question is about neon takes a little more explaining.">
+<meta property="og:url" content="https://edisonly1.github.io/mlwebsite/2025/12/19/test-contamination.html">
+<meta property="og:image" content="">
+<meta property="og:locale" content="en_US">
+
+<meta property="twitter:title" content="Has the Model Seen the Test Before?">
+<meta property="twitter:description" content="If we are trying to predict how a question about a train leaving Chicago ends, we don’t need a copy of the exam. Guessing that the next question is about neon takes a little more explaining.">
+<meta property="twitter:url" content="https://edisonly1.github.io/mlwebsite/2025/12/19/test-contamination.html">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:image" content="">
+
+
+  <meta name="author" content="Akshaj Agadi">
+  <meta property="og:type" content="article">
+  <meta property="og:updated_time" content="2025-12-19T00:00:00-05:00">
+  <meta property="article:published_time" content="2025-12-19T00:00:00-05:00">
+  <meta property="article:modified_time" content="2025-12-19T00:00:00-05:00">
+  <meta name="revised" content="2025-12-19T00:00:00-05:00">
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "BlogPosting",
+      "author": { "@type": "Person", "name": "Akshaj Agadi" },
+      "datePublished": "2025-12-19T00:00:00-05:00",
+      "dateModified": "2025-12-19T00:00:00-05:00",
+    
+    "name": "Has the Model Seen the Test Before?",
+    "description": "If we are trying to predict how a question about a train leaving Chicago ends, we don’t need a copy of the exam. Guessing that the next question is about neon takes a little more explaining.",
+    "headline": "Has the Model Seen the Test Before?",
+    "publisher": {
+      "@type": "Organization",
+      "logo": { "@type": "ImageObject", "url": "/mlwebsite/images/icon.png" }
+    },
+    "url": "https://edisonly1.github.io/mlwebsite/2025/12/19/test-contamination.html"
+  }
+</script>
+
+<link rel="alternate" type="application/rss+xml" href="https://edisonly1.github.io/mlwebsite/feed.xml">
+
+  <!-- Google Fonts -->
+<!-- automatically get url from fonts used in theme file -->
+
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?display=swap&&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Literata:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600" rel="stylesheet">
+
+<!-- Font Awesome icons (load asynchronously due to size) -->
+
+<link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
+<noscript>
+  <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
+</noscript>
+
+  <!-- third party styles -->
+<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
+<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
+
+<!-- include all sass in styles folder -->
+
+
+  
+    <link href="/mlwebsite/_styles/-theme.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/alert.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/all.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/anchor.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/article.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/background.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/body.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/bold.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/button.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/card.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/checkbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/citation.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/code.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/cols.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/dark-toggle.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/details.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/feature.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/figure.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/float.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/font.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/footer.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/form.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/grid.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/header.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/heading.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/highlight.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/home.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/icon.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/image.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/link.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/list.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/main.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/member-interests.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/news.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/paragraph.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/portrait.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-excerpt.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/post-nav.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/project.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/publication.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/quote.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/rule.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-box.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/search-info.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/section.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/table.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tags.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/textbox.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/tooltip.css" rel="stylesheet">
+  
+
+  
+    <link href="/mlwebsite/_styles/util.css" rel="stylesheet">
+  
+
+
+<!-- include all css in styles folder -->
+
+
+
+  <!-- third party scripts -->
+<script src="https://unpkg.com/@popperjs/core@2" defer></script>
+<script src="https://unpkg.com/tippy.js@6" defer></script>
+<script src="https://unpkg.com/mark.js@8" defer></script>
+
+<!-- include all js in scripts folder -->
+
+
+  <script src="/mlwebsite/_scripts/anchors.js"></script>
+
+  <script src="/mlwebsite/_scripts/article.js"></script>
+
+  <script src="/mlwebsite/_scripts/dark-mode.js"></script>
+
+  <script src="/mlwebsite/_scripts/fetch-tags.js"></script>
+
+  <script src="/mlwebsite/_scripts/search.js"></script>
+
+  <script src="/mlwebsite/_scripts/site-search.js"></script>
+
+  <script src="/mlwebsite/_scripts/table-wrap.js"></script>
+
+  <script src="/mlwebsite/_scripts/tooltip.js"></script>
+
+
+</head>
+
+  <body>
+    
+
+
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('')" data-no-home>
+  
+
+  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
+
+  <nav>
+    
+    
+    
+    
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/" data-tooltip="Home">
+          Home
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/blog/" data-tooltip="Technical articles, research notes and paper discussions" aria-current="page">
+          Blog
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/people/" data-tooltip="Members, affiliations and research interests">
+          People
+        </a>
+      
+    
+      
+        
+        
+        
+        
+        <a href="/mlwebsite/join/" data-tooltip="How to get involved">
+          Join Us
+        </a>
+      
+    
+  </nav>
+</header>
+
+    <main>
+      <!--
+  modify main content of page:
+  - add section breaks
+  - attach section properties
+  - filter out blank sections
+-->
+
+
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="1">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size>1</size>
+-->
+
+
+<h1 class="center">Has the Model Seen the Test Before?</h1>
+
+<div class="post-info">
+  
+    
+    
+      
+      
+        
+
+
+
+
+
+<div class="portrait-wrapper">
+  <a href="/mlwebsite/members/akshaj-agadi.html" class="portrait" data-style="tiny" aria-label="Akshaj Agadi">
+    
+      <span class="portrait-name">
+        Akshaj Agadi
+      </span>
+    
+
+    
+      <span class="portrait-description">
+        Undergraduate Student
+      </span>
+    
+
+    
+      <span class="portrait-affiliation">
+        Rice University
+      </span>
+    
+  </a>
+</div>
+
+      
+    
+  
+
+  
+  
+
+  
+    <span data-tooltip="Originally published on">
+      <i class="icon fa-regular fa-calendar"></i>
+      <span>December 19, 2025</span>
+    </span>
+  
+
+  
+</div>
+
+
+  
+
+
+  <div class="tags">
+    
+      <a href='/mlwebsite/blog?search="tag:%20independent-notes"' class="tag" data-tooltip='Show items with the tag "independent-notes"'>
+        independent-notes
+      </a>
+    
+      <a href='/mlwebsite/blog?search="tag:%20reading-note"' class="tag" data-tooltip='Show items with the tag "reading-note"'>
+        reading-note
+      </a>
+    
+  </div>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<section class="mlnote">
+<div class="copy">
+<p>If we are trying to predict what comes after “A train leaves Chicago at noon,” we don’t need a copy of the exam to make a decent guess at the next few words. The part of the page that would give me pause is where the train pulls into the station and the next question starts asking about the properties of neon. How did the model know we were switching to chemistry?</p>
+<p>Oren and colleagues came up with a way to test for this. They leave the words of every question alone and shuffle whole questions. For each ordering, they measure how much probability the model assigns to the sequence of words on the test.</p>
+<p>If the model learned how train problems work, that should help it predict the rest of the problem wherever it appears. If it memorized the page, it has an extra advantage when the questions come in the order they were printed.</p>
+<p>You can get a feel for this by putting an album you know well on shuffle. Pause it a few seconds before the end of a song and see if you can hear the opening of the next one. You might have a hard time writing out the track list and still know exactly which guitar part ought to come in next.</p>
+<p>Now try it with a four-question test. There are 24 ways to arrange the questions. Say the model puts the published order first out of all 24. If someone had picked the order out of a hat after the model finished training, the odds of that happening would be one in 24. You could play the same game with a longer test by picking a few thousand orders at random and seeing how many beat the original.</p>
+
+<p>The problem is that you can sometimes predict the beginning of the next question on a test you’ve never seen. After a problem numbered “Question 17,” for instance, you can get as far as “Question 18” without knowing any chemistry.</p>
+<p>The same thing happens on a larger scale in a workbook that starts with addition and works its way up to algebra. The test is easiest to interpret when the questions could have appeared in any order in the first place.</p>
+<p>One way the authors of <a href="https://arxiv.org/pdf/2310.17623#page=9">the paper</a> checked for this was to run the test on a model older than the exam. GPT-2 came out before MMLU, a collection of exams covering subjects from anatomy to world history. Any sign that GPT-2 had studied the exam paper would be a good reason to go back and look at the paper itself.</p>
+<p>The authors tried two models as controls, including GPT-2. Between them they set off warnings on 14 of the 57 exam files. The authors left those out and ran the comparison on the remaining 43, with the caveat that they’d now used the scores to help decide which exams to keep.</p>
+<p>What if you gave a model all the questions during training and shuffled them first? You could wipe out the clue about the order and still give it a head start on the exam. In a <a href="https://lmsys.org/blog/2023-11-14-llm-decontaminator/">separate experiment</a>, researchers went a step further and reworded the questions. Scores went up, and a search for strings of identical words could miss the overlap.</p>
+<details class="worked"><summary>What if nobody knows the answer yet?</summary><p>One way around leaked answers is to ask about the future. <a href="https://arxiv.org/abs/2409.19839">ForecastBench</a> does this with questions whose answers the people writing the test have to wait for too.</p></details>
+<p class="ref"><em>Reading</em> · <a href="https://arxiv.org/abs/2310.17623">Proving Test Set Contamination in Black-Box Language Models</a>.</p>
+</div>
+</section>
+
+
+
+
+  
+  
+    <p class="post-related">
+      <strong>Related note</strong> ·
+      <a href="/mlwebsite/2026/12/04/saved-predictions.html">How a Four-Row File Can Fool a Leaderboard</a>
+    </p>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size></size>
+-->
+
+
+<div class="post-nav">
+  <span>
+    
+      <i class="icon fa-solid fa-angle-left"></i> Previous post<br>
+      <a href="/mlwebsite/2025/11/12/shuffled-answers.html">
+        Six Ways to Ask About Mercury
+      </a>
+    
+  </span>
+  <span>
+    
+      Next post <i class="icon fa-solid fa-angle-right"></i><br>
+      <a href="/mlwebsite/2026/01/16/two-accuracies.html">
+        How Many Mistakes Can a Higher Test Score Hide?
+      </a>
+    
+  </span>
+</div>
+  </section>
+
+
+    </main>
+    
+
+
+<footer class="background" style="--image: url('')" data-size="wide">
+  <!--
+    <div>
+      Extra details like contact info or address
+    </div>
+  -->
+
+  <div>
+    
+      
+      
+      
+
+
+
+  <div class="button-wrapper">
+    <a class="button" href="mailto:edisonly2200@gmail.com" data-tooltip="Email" data-style="bare" aria-label="Email">
+      <i class="icon fa-solid fa-envelope"></i>
+      
+    </a>
+  </div>
+
+
+    
+  </div>
+
+  <div>
+    © 2026
+    
+      |   Built with
+    <a href="https://github.com/greenelab/lab-website-template">
+      Lab Website Template
+    </a>
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>

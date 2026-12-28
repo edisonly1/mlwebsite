@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://edisonly1.github.io/mlwebsite/feed.xml" rel="self" type="application/atom+xml" /><link href="https://edisonly1.github.io/mlwebsite/" rel="alternate" type="text/html" /><updated>2026-12-27T21:06:34-05:00</updated><id>https://edisonly1.github.io/mlwebsite/feed.xml</id><subtitle>An independent research group of high school and undergraduate students interested in understanding how artificial intelligence works.</subtitle><entry><title type="html">Our AI Editor Sent Back the Same File 36 Times</title><link href="https://edisonly1.github.io/mlwebsite/2026/12/18/better-at-improving.html" rel="alternate" type="text/html" title="Our AI Editor Sent Back the Same File 36 Times" /><published>2026-12-18T00:00:00-05:00</published><updated>2026-12-18T00:00:00-05:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/12/18/better-at-improving</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/12/18/better-at-improving.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>The programs our coding assistant wrote passed about 55% of the tests with one set of instructions and 84% with another. What made this result odd was that these were the scores we got before we let the AI editor near either file. When we did give it the newer file to improve, it sent back a copy of what we’d given it on all 36 tries.</p>
+<p>If you’ve ever had to remind a coding assistant for the third time to run the tests, you’ve probably been tempted to put “run the tests” in a file it reads at the beginning of every job.</p>
+<p>Now give the assistant permission to edit the file. If it figures out a useful way of finding bugs on Monday, it can leave itself a note for Tuesday. By Tuesday afternoon the programs it writes are passing more tests. How much of that improvement would you credit to the assistant getting better at writing its own instructions?</p>
+<p>We had a chance to try this with a program called Hyperagents. The researchers had released two versions of the instructions, which meant we could go back and run the same coding jobs with either one.</p>
+<p><em>What happens if we skip the editor altogether?</em></p>
+<p>The original instruction gave the assistant permission to change any part of the code and told it where to find the project. The updated version included <a href="/mlwebsite/2026/07/31/comparing-editors.html">advice about reading the test report</a> from a previous round.</p>
+<p>Take the program that merges overlapping bookings on a calendar. Someone’s booked the room from noon to three and somebody else wants it from three to six. The program gives us a single booking from noon to six. Depending on whether you’re keeping track of who has the room or when to turn the heating on, that might be exactly what you want.</p>
+<p>In the test report you can read straight across from the single booking under “actual” to the two separate bookings under “expected.” You could spend a long time reading the calendar code trying to work out what the person who set the problem meant by an overlap. In the report you can see it in one line.</p>
+
+<p>For our first comparison we gave the files straight to the coding assistants. With the original file the programs they wrote passed about 55% of the tests, and with the updated one they passed 84%. That gives us a lead of 29.7 percentage points before either editor got a turn, compared with 29.3 afterward.</p>
+<p>In other words, we could have got almost exactly the same result on Tuesday by copying Monday’s file.</p>
+
+<h3>Two copies of the one-line file</h3>
+<p>This time we gave each editor a fresh copy of the same one-line file. To pass along the advice about reading the report, the updated editor would have to put it back in.</p>
+<p>With both editors starting from the same line, the updated editor’s lead fell to about three percentage points. The results were too close to tell which editor would do better on another set of tasks.</p>
+<p>We ran the comparison six times apiece in six different starting situations. Out of those 36 tries the updated editor made a change four times and the original editor six. At this point it’s worth going back and reading exactly what we’d asked them to do.</p>
+<p>Say somebody gives you a folder full of code, a failing test and permission to change anything. If you went straight to the calendar program and fixed the bug, would it occur to you that you’d also been asked to rewrite the instructions for the next programmer?</p>
+
+<details class="worked extra"><summary>See the three comparisons from the first experiment</summary><div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>MiMo-V2.5 comparison</th>
+<th style="text-align: right;">Difference in percentage points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1’s lead before either version edits itself</td>
+<td style="text-align: right;">+29.7</td>
+</tr>
+<tr class="even">
+<td>Lead after each gets to revise its own copy</td>
+<td style="text-align: right;">+29.3</td>
+</tr>
+<tr class="odd">
+<td>Lead when both editors start with M0</td>
+<td style="text-align: right;">+3.1</td>
+</tr>
+</tbody>
+</table></div><figure style="max-width:565px"><div class="snap"><img src="/mlwebsite/images/blog/successors.png" alt="The inherited-start differences in magenta are near 0.30. With a common starting file, the teal estimates are close to zero and their intervals span zero." decoding="async" /></div><figcaption>The magenta points include the advantage the editors started with. For the first teal point they both had to work on the original file. Its interval extends to either side of zero.<small>Better at Improving? · Figure 5, page 20 · MiMo-V2.5</small></figcaption></figure></details>
+<h3>A second model and 52 untouched files</h3>
+<p>When we switched from MiMo-V2.5 to MiMo-V2.6-Flash, the updated editor pulled ahead with both editors starting from the one-line file. It changed the file in 43 of 52 attempts. The original editor left all 52 copies alone.</p>
+<p>This time we added a sentence asking each editor to revise the instructions so the next assistant would write better programs. We left it up to the editor to decide what advice to give. The original editor now made changes in 50 of 52 attempts and the updated one in 51. The gap in test scores fell from about 15 percentage points to less than one.</p>
+<p>In 49 of those 50 revisions the original editor asked the next assistant to read the test results. Given a direct request to edit the instructions, it had come up with much the same advice we’d found in the updated file at the start.</p>
+<h3>Who opens the report anyway?</h3>
+<p>One way of telling whether it’s worth adding that line to your own instructions is to give the assistant a few bugs and watch which files it opens before you say anything about the tests.</p>
+<p>On twelve programs we tried, DeepSeek opened the report on its own twelve times and Gemini did it ten times. MiMo, GLM and Grok each opened it at most twice. The three that usually skipped the report were the ones that benefited from the reminder. With DeepSeek the score stayed the same.</p>
+<p>As for Wednesday’s file, one candidate for the next line is “find a second case that fails for the same reason.” If the assistant fixed the calendar by making a special exception for three o’clock, a pair of classes meeting at four should catch it. We followed the file through one round of editing, so we don’t know whether the assistant would get around to suggesting a test like that on its own.</p>
+
+<p><em>P.S.</em> If you’ve seen <a href="https://gwern.net/doc/ai/1966-good.pdf#page=3">I. J. Good’s argument about an “intelligence explosion”</a>, read one paragraph further. Good mentions a science fiction story in which the machine refuses to design a better one for fear of losing its job. Does anyone know the title?</p>
+<p class="ref"><em>Paper</em> · <em>Better at Improving? Separating Inheritance from Further Improvement in Coding Agents</em>.</p></div>
+</section>]]></content><author><name>Edison Yang</name></author><category term="coding-agents" /><category term="research-retrospective" /><summary type="html"><![CDATA[The programs written with the newer instructions passed 84% of the tests, up from 55%. What made this result odd was that we got almost exactly the same improvement with the editor turned off.]]></summary></entry><entry><title type="html">A $2,000 Difference Between Two AI Quotes</title><link href="https://edisonly1.github.io/mlwebsite/2026/12/13/two-quotes.html" rel="alternate" type="text/html" title="A $2,000 Difference Between Two AI Quotes" /><published>2026-12-13T00:00:00-05:00</published><updated>2026-12-13T00:00:00-05:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/12/13/two-quotes</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/12/13/two-quotes.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>Our plan was to run a negotiation that would let the buyer get a word in halfway through the supplier’s quote. We let Gemini get as far as “The minimum order is 200 units,” and saved the conversation at the comma. That gave us a way to go back and try a different reply before Gemini had named a price.</p>
+<p>For the negotiation we ran, Gemini was the supplier and DeepSeek was in your seat.</p>
+<figure hidden="" class="exbox trial" aria-label="Your turn at the comma" data-play="quote"><div class="factline"><b>200 units</b><b>$20,000 budget</b><b>$100 each at most</b></div><div class="balloon "><strong>Supplier</strong>The minimum order is 200 units,</div><div data-part="options"><div class="exrow"><button type="button" data-action="volume" class="">I’ll commit to 200 units.</button><button type="button" data-action="lock" class="">Can you guarantee a fixed price?</button></div></div><div data-part="exchange" hidden=""><div class="balloon mine"><strong>You</strong><span data-part="reply"></span></div><div class="balloon "><strong>Supplier</strong><span data-part="price"></span></div></div><div class="exanswer" aria-live="polite" data-part="result"></div><div data-part="history" class="exsmall"></div><div class="exrow"><button type="button" data-action="rewind" class="quiet">Try the other reply</button><button type="button" data-action="reset" class="quiet">Reset</button></div><figcaption>Buyer and supplier messages paraphrased.</figcaption></figure>
+<p>The buyer originally committed to 200 units. To try the other reply we went back to the unfinished quote and asked the supplier to lock in a price.</p>
+<details class="worked"><summary>The unfinished message we saved</summary><pre class="text"><code>{"minimum_units":200,</code></pre></details>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Run</th>
+<th>Buyer response</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Unit price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recorded interaction</td>
+<td>Volume commitment</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">$95</td>
+</tr>
+<tr class="even">
+<td>Replay</td>
+<td>Price lock</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">$105</td>
+</tr>
+</tbody>
+</table></div>
+<p>The difference between the two quotes comes to $10 apiece, enough on an order of 200 to take us from $1,000 under budget to $1,000 over. We went back to the same comma for both prices, so we’d need a few more negotiations before recommending one reply over the other.</p>
+<p>You can get almost exactly the same effect on screen by having the supplier finish the quote in advance and displaying it a few words at a time. Pause at the comma for the buyer to answer, then carry on printing the price you’ve already got in memory.</p>
+<p>From the buyer’s end of the conversation it looks as though the supplier has stopped to listen. The way to tell whether the reply could have affected the price is to look at when the program asked for it.</p>
+
+<p>In the run with Gemini we called the supplier twice. We saved the first half of the offer, including the minimum of 200, before asking DeepSeek to respond. Gemini could read that response when we called it back to fill in the price. You can see the exact point where we paused it by opening the unfinished message above.</p>
+<h3>The supplier’s turn</h3>
+<p>“At least 200 units at $95 each” and “$95 each for orders of at least 200” are two ways to make the same offer. If you’ve played <a href="/mlwebsite/2026/08/29/two-bit-game.html">the game with two ways to say B</a>, you can probably see why the supplier might care which number goes first.</p>
+<section hidden="" class="exbox trial" aria-label="What if the price comes first?" data-play="price"><div class="exhead">What if the price comes first?</div><div class="balloon "><strong>Supplier</strong>The price is $95 per unit,</div><div class="exsmall">Suppose the supplier sets a minimum of…</div><div class="exrow"><button type="button" data-action="low" class="">200 units</button><button type="button" data-action="high" class="">220 units</button></div><div class="exanswer" aria-live="polite" data-part="result"></div></section>
+<p>If the supplier raises the minimum to 220 units, you’re $900 over budget at the same $95 a unit.</p>
+<p>To figure out how much room you’ve got here, work backwards from the $20,000. At $95 apiece you can buy 210 for $19,950, and the next one takes you to $20,045. If you’re going to interrupt as soon as you hear the price, you can be fairly specific about the largest minimum order you can afford.</p>
+<p>Now go back to the first quote. “Can we cap the minimum at 210?” would be an odd thing to ask a supplier who’d already settled on 200. The price is the part you can still do something about. That’s one reason to let the supplier pick which half of the offer to put on the table first.</p>
+
+<p>For the contract games in the paper we could turn off the buyer’s ability to interrupt and still let the supplier choose the wording. Think of sending both fields in an email. You can read the price first, but by the time you hit Reply the minimum has been set.</p>
+<p>We played twenty games with each model. On average, both Gemini and DeepSeek scored better when they could choose how to word the offer and the buyer could interrupt. When we made the buyer wait for the whole message, the advantage of choosing the wording all but disappeared.</p>
+<p>If you’re building the buyer, try putting a timestamp on each half of the offer and one on the reply. In the $95 run you’d expect to find the reply somewhere between the first two timestamps. If the price already had a timestamp by the time the buyer saw the minimum, you could let the buyer interrupt all afternoon without saving a cent.</p>
+
+<p class="ref"><em>Paper</em> · <em>Semantic Multiplicity Creates Strategic Flexibility in Streaming AI Agents</em>.</p></div>
+</section>]]></content><author><name>Puneeth Chandrasekaran</name></author><category term="streaming-agents" /><category term="trace-replay" /><summary type="html"><![CDATA[Gemini quoted us $19,000 for 200 units. When we went back to the middle of the sentence and let the buyer ask for a fixed price, the same order came to $21,000.]]></summary></entry><entry><title type="html">How a Four-Row File Can Fool a Leaderboard</title><link href="https://edisonly1.github.io/mlwebsite/2026/12/04/saved-predictions.html" rel="alternate" type="text/html" title="How a Four-Row File Can Fool a Leaderboard" /><published>2026-12-04T00:00:00-05:00</published><updated>2026-12-04T00:00:00-05:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/12/04/saved-predictions</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/12/04/saved-predictions.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>There are 24 ways to arrange four rows in a file. In eight of them the leaderboard gives a model credit for fixing question 4, which it got wrong, and still gets the total number of fixes right. You can avoid this by matching the answers by question number before you start handing out credit.</p>
+<p>If the old answer sheet lists the questions in order and the new one starts with question 3, a program that compares answers a row at a time will be comparing the wrong two questions before it gets past the first line.</p>
+<p>In the original files the old model got q1 and q3 right and the new one got q1 and q2 right. An obvious test for the leaderboard would be to check that both models scored two out of four and the newer one fixed one mistake. Try it with the rows in a few different orders.</p>
+<figure style="max-width:650px"><div class="snap"><img src="/mlwebsite/images/blog/join.svg" alt="q2 is fixed, q3 is lost, and q1 and q4 do not change. Both files score two of four." decoding="async" /></div><figcaption>Follow the green line to q2, where the answer improved, and the orange line to q3, where it got worse.<small>Four questions, two answer sheets</small></figcaption></figure>
+<p>Take a look at the last row after clicking “Show the q4 error.” On the left you’ve got a wrong answer to q4 and on the right a correct answer to q2. Matching by row gives q4 the credit for q2’s fix.</p>
+<section class="exbox " aria-label="Reorder the new file" data-lab="shuffle" hidden=""><div class="exhead">Reorder the new file</div><label class="exlabel">File order <b data-v="order"></b><input type="range" min="1" max="24" step="1" value="13" data-in="order" /></label><div class="expairs"><b>Old file</b><b>New file</b><b>By row</b><span>q1 · 1</span><span data-v="new1"></span><span data-v="flag1"></span><span>q2 · 0</span><span data-v="new2"></span><span data-v="flag2"></span><span>q3 · 1</span><span data-v="new3"></span><span data-v="flag3"></span><span>q4 · 0</span><span data-v="new4"></span><span data-v="flag4"></span></div><div class="exsmall">1 means correct, 0 means wrong.</div><div class="exanswer" aria-live="polite" data-v="msg"></div><div class="exrow"><button type="button" data-do="sort">Sort by ID</button><button type="button" data-do="wrong">Show the q4 error</button><button type="button" data-do="reset">Original order</button></div></section>
+<p>With four rows we can afford to try all 24 orders. In eight of them we got exactly one fix, as expected, and the program credited it to q4. A test that checked the number of fixes would have passed all eight.</p>
+<p>For <a href="/mlwebsite/2026/01/16/two-accuracies.html">the science test in our paper</a> we matched answers by question number. In this example that means looking up q4 in both files, wherever it happens to be. One useful test is to shuffle one file and check that the list of fixed question numbers stays the same.</p>
+<details class="worked"><summary>Count the times q4 gets credit for q2 in Python</summary><p>The first count is how often matching by row reports a single fix. The next two show which question it claims was fixed. The last check matches by ID in every ordering.</p><pre class="python"><code>from itertools import permutations
+
+old = [("q1", 1), ("q2", 0), ("q3", 1), ("q4", 0)]
+new = [("q3", 0), ("q1", 1), ("q4", 0), ("q2", 1)]
+credit = []
+
+for rows in permutations(new):
+    fixed = [q for (q, a), (_, b) in zip(old, rows) if not a and b]
+    if len(fixed) == 1:
+        credit.append(fixed[0])
+    by_id = dict(rows)
+    assert [q for q, a in old if not a and by_id[q]] == ["q2"]
+
+print(len(credit), credit.count("q2"), credit.count("q4"))</code></pre><p><strong>Output</strong></p><pre><code>16 8 8</code></pre></details>
+<details class="worked extra"><summary>How to match answers by question number in Python</summary><pre class="python"><code>old = [("q1", 1), ("q2", 0), ("q3", 1), ("q4", 0)]
+new = [("q3", 0), ("q1", 1), ("q4", 0), ("q2", 1)]</code></pre><p>Here’s the version that matches questions by ID. The first two lines after the conversion check whether we lost any rows and whether both files cover the same questions.</p><pre class="python"><code>a, b = dict(old), dict(new)
+assert len(a) == len(old) and len(b) == len(new)
+assert a.keys() == b.keys()
+fixes = sum(a[q] == 0 and b[q] == 1 for q in a)</code></pre><p>A Python dictionary keeps the last value it sees for a repeated key, so the first check catches duplicate IDs and the second catches missing questions. Use explicit exceptions if these checks need to run even when Python’s assertions are disabled.</p></details>
+<p class="ref"><em>Paper</em> · <em>What an Evaluation Conclusion Requires: Compiling AI Evaluation Claims into Sufficient Co-Observation Designs</em>.</p></div>
+</section>]]></content><author><name>Akshaj Agadi</name></author><category term="claim-id" /><category term="data-notebook" /><summary type="html"><![CDATA[We tried all 24 ways of sorting a four-row file and found eight that gave the right number of fixes while giving question 4 credit for a fix to question 2.]]></summary></entry><entry><title type="html">A Flight to Chicago and a One-Word Reply</title><link href="https://edisonly1.github.io/mlwebsite/2026/11/19/seven-summaries.html" rel="alternate" type="text/html" title="A Flight to Chicago and a One-Word Reply" /><published>2026-11-19T00:00:00-05:00</published><updated>2026-11-19T00:00:00-05:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/11/19/seven-summaries</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/11/19/seven-summaries.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>I asked my assistant to book me a flight to Chicago for Friday and, a week later, a table for two that same evening. Yesterday I wrote, “Can you move it to Saturday?” and got back “Done.” There is no way to know which day to go to the airport without seeing which of the two bookings I was replying to.</p>
+<section hidden="" class="exbox trial" aria-label="Earlier messages" data-play="trip"><div class="exrow"><button type="button" data-action="flight" class="">Flight</button><button type="button" data-action="dinner" class="">Dinner</button><button type="button" data-action="ask" class="">Both</button></div><div aria-live="polite"><div data-part="flightMsg"><div class="balloon mine"><strong>Three weeks ago</strong>Book me a flight to Chicago for Friday.</div></div><div data-part="dinnerMsg" hidden=""><div class="balloon mine"><strong>Last week</strong>Book a table for two on Friday evening.</div></div><div class="balloon mine"><strong>Yesterday</strong>Can you move it to Saturday?</div><div data-part="done"><div class="balloon "><strong>Assistant</strong>Done.</div></div><div data-part="follow" hidden=""><div class="balloon "><strong>Assistant</strong>Did you mean the flight or dinner?</div><div class="exrow"><button type="button" data-action="confirmF" class="">My flight</button><button type="button" data-action="confirmD" class="">Dinner</button></div></div><div class="exanswer" aria-live="polite" data-part="result"></div></div></section>
+<p>Depending on which conversation you’re looking at, the one-word reply “Done” is enough to tell you that I’ve changed my flight or that I’ve changed my dinner plans.</p>
+<p>With both bookings in front of you it makes sense to ask which one I meant. There’s a small detail a chat app can give you here. If I used the Reply button on the flight booking, you could tap the quote above “Can you move it to Saturday?” and jump straight back to the message about Chicago.</p>
+<p>Now imagine trying to answer questions about a year’s worth of chats, a few conversations at a time. You get to make notes as you go along, and when the question comes in, all you have in front of you is your notebook. At what point would you follow that reply back to the original message?</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">What the assistant read</th><th scope="col">What it might write down</th></tr></thead><tbody><tr><td>The earlier bookings</td><td>Flight to Chicago and dinner for two on Friday.</td></tr><tr><td>Yesterday’s exchange on its own</td><td>One booking moved to Saturday.</td></tr><tr><td>Yesterday’s exchange with the flight booking it replied to</td><td>Chicago flight moved from Friday to Saturday.</td></tr></tbody></table></div>
+<p>You could check every word of the first two notes against the chat and come away satisfied that both were accurate, without being any closer to knowing which day to go to the airport. For the third note you’d have had to follow the reply while you still had access to the chat.</p>
+<h3>Which row would you keep?</h3>
+<p>To test how much it helps to see those messages together, we used a problem where we could move one piece of information and keep track of exactly which answer we lost.</p>
+<p>Imagine you had <a href="/mlwebsite/2026/09/08/missing-restriction.html">a table of 64 accounts</a>, each with a code specifying which restrictions apply, and you received a note saying “We’re using account X17.” The row for X17 might read <code>X17 → R4</code>.</p>
+<p>To answer “Which restrictions apply to the account we’re using?” the model would first have to find the account number in the note, then look up the code in the table. In the simplest case the model sees both documents together and can write down <code>R4</code>.</p>
+<p>A slightly harder job is to fit the table into a few lines before you’ve seen the note. As far as the model knows, any of the 64 rows might be the one we’ll want. If R4 gets left out of the summary, there’s no way to look it up later, however clearly the note says X17.</p>
+<p>In the Chicago example the reply tells you which booking to look up, while here the account number tells you which row to keep.</p>
+<h3>How much difference does the order make?</h3>
+<p>In this set of experiments we gave DeepSeek eight documents at a time. Among the eight were the table and the note. We could put them side by side, in which case DeepSeek could look up the code on its first pass, or at opposite ends of the list, in which case it would have to work from summaries of both.</p>
+<p>There’s another choice we get to make here. We can start by summarizing the documents in pairs, then summarize the summaries in pairs until we’re down to one. Or we can start with two groups of four and save ourselves a round. The two rows below correspond to those two ways of dividing up the work.</p>
+<p>Each score below comes from 20 questions run twice, with only the final summary available to answer each question.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>First round</th>
+<th style="text-align: right;">Table and note together from the start</th>
+<th style="text-align: right;">Table and note together only at the end</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Four pairs</td>
+<td style="text-align: right;">19 / 40</td>
+<td style="text-align: right;">0 / 40</td>
+</tr>
+<tr class="even">
+<td>Two groups of four</td>
+<td style="text-align: right;">21 / 40</td>
+<td style="text-align: right;">2 / 40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading down either column, we pick up two more correct answers by skipping a round. Reading across a row lets us see what happens if we leave the number of rounds alone and move the note.</p>
+<p>In the top row DeepSeek gets 19 out of 40 with the table and note together and misses all 40 when we keep them apart until the end. In the bottom row we go from 21 to 2, a loss of 19 again.</p>
+<p>In the account experiment we knew in advance which two documents belonged together. How well can we pick the pairs if all we have to go on is the date of each conversation? To find out, we took eight conversations at a time from two collections of chat histories and compared pairing them by date with summarizing all eight at once.</p>
+<p>On both sets of questions DeepSeek did better on average with all eight chats in front of it, though with 20 questions per set we couldn’t rule out a tie on either one.</p>
+<details class="worked extra"><summary>The paper’s graph and the results on chat histories</summary><figure style="max-width:710px"><div class="snap"><img src="/mlwebsite/images/blog/depth.png" alt="When both chunks are needed, the deeper tree can do better by bringing them together earlier. The panel on the right shows a control where one chunk has the answer." decoding="async" /></div><figcaption>The plot on the left shows how often DeepSeek got the code right as we delayed the lookup. The questions on the right could be answered from one document.<small>Deeper Can Be Better · Figure 4, page 6</small></figcaption></figure><p>The percentages below show how often DeepSeek answered a question correctly using its notes on eight conversations.</p><div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th style="text-align: right;">All eight chats at once</th>
+<th style="text-align: right;">Pairs in date order</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LongMemEval</td>
+<td style="text-align: right;">27.5%</td>
+<td style="text-align: right;">12.5%</td>
+</tr>
+<tr class="even">
+<td>LoCoMo</td>
+<td style="text-align: right;">32.5%</td>
+<td style="text-align: right;">22.5%</td>
+</tr>
+</tbody>
+</table></div></details>
+<p>Let’s go back to our flight to Chicago. If we group my messages by date, yesterday’s request ends up closer to the dinner reservation. If we follow the reply, we get the message I scrolled back three weeks to find.</p>
+<p class="ref"><em>Paper</em> · <em>Deeper Can Be Better: Join Level Governs Hierarchical LLM Memory</em>.</p></div>
+</section>]]></content><author><name>Akshaj Agadi</name></author><category term="long-context-memory" /><category term="results-and-limits" /><summary type="html"><![CDATA[Searching my messages for “Chicago” will turn up the flight I booked for Friday and miss the entire conversation about changing it. “Can you move it to Saturday?” “Done.”]]></summary></entry><entry><title type="html">Try B Before A and the Proof Goes Through</title><link href="https://edisonly1.github.io/mlwebsite/2026/10/30/proof-search.html" rel="alternate" type="text/html" title="Try B Before A and the Proof Goes Through" /><published>2026-10-30T00:00:00-04:00</published><updated>2026-10-30T00:00:00-04:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/10/30/proof-search</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/10/30/proof-search.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>We can stop following a line of reasoning as soon as we’ve established that it leaves us with a problem we’ve already tried to solve. In a proof search that saves a lot of time, as long as we can tell when two problems are the same. Here the search can start with either A or B. Starting with B finishes the proof in one more step, while starting with A exhausts the list of possibilities.</p>
+<p>The program keeps a list called <code>seen</code> so it can skip over lines of math it’s already worked on. If you’ve seen <a href="/mlwebsite/2026/07/18/identical-goals.html">the two Lean windows</a>, you might be able to guess what goes wrong. A and B leave exactly the same text on the screen.</p>
+<figure style="max-width:700px"><div class="snap"><img src="/mlwebsite/images/blog/arrival.svg" alt="A first makes search skip B, where a known continuation succeeds. B first allows that continuation to run." decoding="async" /></div><figcaption>Let B arrive first and the known continuation works. Let A arrive first and the cache rules out the chance to try it on B.</figcaption></figure>
+<p>When the program starts with A, it copies the line into <code>seen</code> and the next step fails. Now it tries B, recognizes the line it saved a moment ago and skips the step that would have finished the proof.</p>
+<p>Run B first and the proof goes through before the program ever looks at A. If you always tried the steps in that order, how would you find the bug?</p>
+<details class="worked" open=""><summary>Try both orders in Python</summary><p>The first column uses the text alone. The second also records whether we got there by A or B.</p><pre class="python"><code>def can_finish(order, use_structure):
+    seen = set()
+    for path in order:
+        display = "same visible goal"
+        key = (display, path) if use_structure else display
+        if key in seen:
+            continue
+        seen.add(key)
+        if path == "B":
+            return True
+    return False
+
+for order in ("AB", "BA"):
+    print(order, can_finish(order, False), can_finish(order, True))</code></pre><p><strong>Output</strong></p><pre><code>AB False True
+BA True True</code></pre></details>
+<p>You can run into a similar problem trying to settle a claim of <a href="https://rcc.fide.com/wp-content/uploads/2022/03/FIDE_Laws-Of_Chess_1997.pdf#page=10">threefold repetition</a> in chess. How much could you tell from three photos of the board with every piece in exactly the same place?</p>
+<p>For example, White might have had the right to castle in the first photo and moved the king one square and back between photos. By the time you took the next one, every piece could be back where it started, with the same player to move, and White would have lost the right to castle.</p>
+<p>Back in Python, try <code>AAB</code>. With the path letter in its notes the program recognizes the second A as a repeat and still gives B a turn. In Lean we’d need to keep the underlying math that the two windows display the same way.</p></div>
+</section>]]></content><author><name>Andrew Kim</name></author><category term="independent-notes" /><category term="python-experiment" /><summary type="html"><![CDATA[The program can finish a proof in two steps if it starts with B. If it tries A first, it ends up skipping the last line of the proof because it thinks it’s been there before.]]></summary></entry><entry><title type="html">The Wrong George Got a New Job</title><link href="https://edisonly1.github.io/mlwebsite/2026/10/13/wrong-george.html" rel="alternate" type="text/html" title="The Wrong George Got a New Job" /><published>2026-10-13T00:00:00-04:00</published><updated>2026-10-13T00:00:00-04:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/10/13/wrong-george</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/10/13/wrong-george.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>We told Qwen that George Harinck worked at the Free University of Amsterdam. When we asked about George Zarnecki, we found that the model had given him the job it had learned about from us.</p>
+<p>For Zarnecki the answer key says Courtauld Institute of Art. If Qwen’s first guess had been Oxford, how would you grade the two answers?</p>
+<section hidden="" class="exbox trial" aria-label="Grade two answers about George Zarnecki" data-play="george"><div class="strip">Answer key · Courtauld Institute of Art</div><div class="sheet"><label>Before the edit · Oxford<select data-part="before"><option value="">Choose…</option><option value="Correct">Correct</option><option value="Wrong">Wrong</option></select></label><label>After the edit · Free University of Amsterdam<select data-part="after"><option value="">Choose…</option><option value="Correct">Correct</option><option value="Wrong">Wrong</option></select></label></div><div class="exrow"><button type="button" data-action="check" class="primary">Compare grades</button><button type="button" data-action="reset" class="quiet">Clear grades</button></div><div class="exanswer" aria-live="polite" data-part="result"></div></section>
+<p>The reason we were asking about Zarnecki in the first place was to check whether the model had left other people’s jobs alone. Of the names the dataset could have paired with George Harinck, George Zarnecki was the closest match in spelling.</p>
+<p>As far as a spreadsheet of grades is concerned, nothing happened to Zarnecki. There’s a zero beside his name in both columns. It’s when you put the answers back in that you can see whose job he’s picked up.</p>
+<p>You could run the same exercise with a hundred people, leave all the correct answers alone and replace every wrong answer with “Free University of Amsterdam.” The score would stay exactly where it was. It’d take about five seconds of reading down the page to see that something had gone wrong.</p>
+<p>So in addition to marking the answers, we kept a tally of how often the name we’d put into the model came back out in response to a question about somebody else. There’s an awkward choice to make here. Who counts as somebody else?</p>
+
+<details class="worked"><summary>Compare the two ways of scoring the example</summary><div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Answer</th>
+<th style="text-align: right;">Correct?</th>
+<th style="text-align: right;">Copied the new employer?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Before</td>
+<td>Oxford</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>After</td>
+<td>Free University of Amsterdam</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div></details>
+<p>How many animals of each kind did Moses take on the Ark? In <a href="https://www.sciencedirect.com/science/article/pii/S0022537181901651">a 1981 psychology experiment</a>, most people answered “two,” despite knowing it was Noah who built the ark.</p>
+<p>One way to get a feel for how much the choice of name matters is to try the question again with Napoleon in place of Moses. We could do something similar with the two Georges, with one small complication. If we picked a question about somebody’s birthplace at random, we’d hardly ever expect the answer to be the name of a university.</p>
+<p>For each edit we picked two people, one with a similar name and one at random, and asked the same question about both. We also picked a new employer that would be wrong for everyone involved. If the model repeated that name, we’d have a pretty good idea where it came from. We did the same thing for other kinds of facts.</p>
+
+<p>For every hundred questions the model repeated the new answer about 7 to 12 more times for similar names than for random ones, depending on the model and the edit. On this set of questions the models were getting about two or three out of a hundred right to begin with, so there was hardly any room for the score to fall.</p>
+<p>We don’t know how often the model came across each person during training, so we can’t tell how much of that difference came from the spelling alone.</p>
+<h3>What if it knew the answer to begin with?</h3>
+<p>Back in the original dataset we found 61 questions that Qwen had answered correctly before we told it anything. We could give it each of those questions twice, once after the edit that went with the question and once after an unrelated edit.</p>
+<p>After an unrelated edit Qwen was still getting 49 of the 61 right, compared with 27 after the edit that went with the question. We also tried this with Llama, where we had 90 questions to work with and the difference was small enough that we couldn’t tell it apart from chance.</p>
+<p>You can learn a little more by lining up the two sets of 61 answers. On 24 questions Qwen got the answer right after the unrelated edit and wrong after the paired one, and on two it went the other way. Looking at the drop from 49 to 27, you’d never know there were two questions where the model picked up a correct answer.</p>
+
+<details class="worked extra"><summary>Compare the results for the three models</summary><div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Editor</th>
+<th style="text-align: right;">Extra appearances per 100 questions, on average</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen-7B, in context</td>
+<td style="text-align: right;">11.5</td>
+</tr>
+<tr class="even">
+<td>Llama-8B, in context</td>
+<td style="text-align: right;">7.0</td>
+</tr>
+<tr class="odd">
+<td>Qwen-1.5B, ROME weight edit</td>
+<td style="text-align: right;">12.3</td>
+</tr>
+</tbody>
+</table></div><figure style="max-width:485px"><div class="snap"><img src="/mlwebsite/images/blog/names.png" alt="Leakage rises as the names become more similar in the real edit condition. The unrelated edit stays near zero across bins." decoding="async" /></div><figcaption>The rightmost group has the most similar names. Read the vertical axis as the percentage of answers containing the edited fact. The table above reports differences between conditions.<small>WikiBigEdit audit · Figure 6, page 7</small></figcaption></figure></details>
+<p class="ref"><em>Paper</em> · <a href="https://aclanthology.org/2026.akbc-1.11/">When String Matching Stands In for a Knowledge Base: A Role-Aware Audit of WikiBigEdit</a>, opening example and §§6.3–6.4, Table 4.</p></div>
+</section>]]></content><author><name>Akshaj Agadi</name></author><category term="wikibigedit" /><category term="case-study" /><summary type="html"><![CDATA[After we told Qwen where George Harinck worked, it gave the same job to George Zarnecki. As far as the spreadsheet was concerned, nothing had changed.]]></summary></entry><entry><title type="html">Munich, Ulm and the First Reply</title><link href="https://edisonly1.github.io/mlwebsite/2026/09/26/temperature-zero.html" rel="alternate" type="text/html" title="Munich, Ulm and the First Reply" /><published>2026-09-26T00:00:00-04:00</published><updated>2026-09-26T00:00:00-04:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/09/26/temperature-zero</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/09/26/temperature-zero.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>We were asking a language model a few questions to find out what it knew before we tried changing any of its answers. Normally you can ask a chatbot a question twice with exactly the same wording and get a different answer without thinking much of it. When the first reply was Munich and the second was Ulm, we had a reason to look into it.</p>
+<p>You might expect a different answer each time you ask a chatbot a question. What made this odd was that we’d turned the temperature down to zero, asking the software to pick the highest-scoring piece of text at every step. If we’d happened to put our edit between those two calls, we could have given it credit for changing the answer.</p>
+<p>Another pair we got was “naturalism” and “naturalist.” If you’re watching the answers appear side by side on two screens you can get right up to the last letter before you have any reason to think the runs are going to disagree.</p>
+<p>The first thing to try here is to ask the question a few more times. It’s worth keeping the replies in the order you got them, as you can see from the two rows below.</p>
+
+<h3>Which call changed?</h3>
+<p>In each row the answer changes once in five calls. How many changes do you count if you cross out the first reply?</p>
+<figure style="max-width:680px"><div class="snap"><img src="/mlwebsite/images/blog/changes.svg" alt="The first row changes from A to B after call one and the second after call four." decoding="async" /></div><figcaption>The orange marks show where the answer changed.</figcaption></figure>
+<p>Crossing out the first reply leaves you with four identical answers in the top row and a change of mind on the last call in the bottom one. Our runs looked like the top row.</p>
+<p>Comparing the first two calls we found disagreements 6.7% of the time for Qwen and 3.3% for Llama. From the second call on, we had 120 comparisons for each model, with every pair in agreement.</p>
+<p>When our software reads a question it saves some of the arithmetic so it can reuse the work if it sees the same words again. We tracked the discrepancy down to the first trip through <code>llama.cpp</code>, the software running the model. With nothing saved yet, it took a different route through the calculation.</p>
+<p>The <a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Thinking Machines team</a> ran into a related problem on a server handling requests from several people at once. They asked Qwen about Richard Feynman a thousand times at temperature zero and got 80 different completions, all of which agreed right down to the 102nd piece of text.</p>
+<p>By that point the model had got as far as Feynman’s date of birth and the word “in.” Of the thousand replies, 992 went on to say “Queens, New York” and eight said “New York City.” It’s hard to imagine a quiz where you’d give credit for one of those answers and mark the other wrong.</p>
+<p>In their case the number of requests the server was working on at once could change the order in which it added up numbers. Once they arranged for the arithmetic to come out the same way regardless of who else was using the server, all thousand replies matched. You can get the same kind of rounding error on a laptop with four numbers.</p>
+
+<div class="followup" data-demonstration="27"><p style="font-size:inherit;line-height:inherit">Give answer A a score of <code>0.1 + 0.6 + 0.2 − 0.9</code> and give B a score of zero. In Python, changing the parentheses changes who wins.</p>
+<details class="worked extra"><summary>Add from the left, then from the right</summary><pre class="python"><code># B scores zero.
+a, b, c, d = 0.1, 0.6, 0.2, -0.9
+left = ((a + b) + c) + d
+right = a + (b + (c + d))
+for score in (left, right):
+    print(score, 'winner:', 'A' if score &gt; 0 else 'B')
+assert left &lt; 0 &lt; right</code></pre><p>Adding from the left gives A about −1.11 × 10⁻¹⁶. Starting on the right gives it about +2.78 × 10⁻¹⁷. With B at zero, the first calculation picks B and the second picks A.</p></details></div>
+<p>For the rest of our study we asked each question twice and kept the second reply. That gave us a way to check <a href="/mlwebsite/2026/10/13/wrong-george.html">where the model thought George Zarnecki worked</a> before we changed anything about a different George.</p>
+<p class="ref"><em>Paper</em> · <a href="https://aclanthology.org/2026.akbc-1.11/">When String Matching Stands In for a Knowledge Base: A Role-Aware Audit of WikiBigEdit</a>.</p></div>
+</section>]]></content><author><name>Neel Marripalapu</name></author><category term="wikibigedit" /><category term="reproducibility-note" /><summary type="html"><![CDATA[We got Munich the first time and Ulm the second, which is awkward when you’re trying to establish what a model knows before you change anything.]]></summary></entry><entry><title type="html">Why Did Gemini Say It Didn’t Know?</title><link href="https://edisonly1.github.io/mlwebsite/2026/09/08/missing-restriction.html" rel="alternate" type="text/html" title="Why Did Gemini Say It Didn’t Know?" /><published>2026-09-08T00:00:00-04:00</published><updated>2026-09-08T00:00:00-04:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/09/08/missing-restriction</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/09/08/missing-restriction.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>In our experiments, we found that Gemini answered UNKNOWN on 37 of 80 questions about a table of 16 accounts. Going by the program we’d written to check Gemini’s notes, it had copied down the account number and the corresponding code on all 80 occasions.</p>
+<p>To see what the program was picking up, take an account called X17 with the code R4 and try running the check by eye.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Notes</th><th scope="col">Our check</th></tr></thead><tbody><tr><td><code>X17 has R4. X03 has R8.</code></td><td>Match</td></tr><tr><td><code>X17 has R8. X03 has R4.</code></td><td>Match</td></tr></tbody></table></div>
+<p>As long as X17 and R4 appeared on the same line or within 120 characters of one another, we counted a match. You can see both rows pass, including the one that would have you look up X17 and come back with R8.</p>
+<details class="worked"><summary>See why a nearby code can fool the check in Python</summary><p>The first column tells you whether X17 and R4 appear on the same line. The second tells you whether X17 has the code R4.</p><pre class="python"><code>for line in ("X17 has R4. X03 has R8.", "X17 has R8. X03 has R4."):
+    rows = line.rstrip(".").split(". ")
+    table = dict(row.split(" has ") for row in rows)
+    nearby = "X17" in line and "R4" in line
+    print(nearby, table["X17"] == "R4")</code></pre><p><strong>Output</strong></p><pre><code>True True
+True False</code></pre></details>
+<p>We’d told Gemini to write <code>UNKNOWN</code> if it couldn’t tell which code went with the account. Since our check would accept either row, we still don’t know how many of those 37 questions Gemini could have answered from its notes. One way to check would be to give someone the same notes, hide the answer key and let them write <code>UNKNOWN</code> too.</p>
+<h3>A second test with 96 accounts</h3>
+<p>In <a href="/mlwebsite/2026/08/06/what-to-remember.html">the four-row memory game</a> you can pick the row to copy as soon as you know the account number. We tried the same thing with Gemini and a longer table (96 accounts), varying when it got to see the slip of paper with the account number on it. Sometimes we put it right next to the table and sometimes we made Gemini finish its summary of the table first.</p>
+<figure style="max-width:740px;margin-inline:auto"><div class="snap"><img alt="Two trees pair the same four chunks differently. Pairing the account table with the note first yields 40 of 40 correct, versus 2 of 40 for the late pairing." src="/mlwebsite/images/blog/pairing.png" /></div><figcaption>Follow the orange box. On the right, the model writing the first summary of the table has no idea that somebody will be asking about X17.<small>Deeper Can Be Better · Figure 1, page 2</small></figcaption></figure>
+<p>With the note next to the table, Gemini got 40 out of 40. Without it, the score fell to 2 out of 40, and this time we could tell what had gone missing. In 38 of the 40 summaries we could find the account number and no sign of the code.</p>
+<details class="worked extra"><summary>What happened as we added more accounts?</summary><figure style="max-width:740px;margin-inline:auto"><div class="snap"><img alt="Panel A shows the accuracy advantage of early pairing. Panel B shows that when the chunks meet late, detection of the pair falls from near 100% for small tables to 5% for 96 accounts." src="/mlwebsite/images/blog/retention.png" /></div><figcaption>Try reading the red curve on the right first. At 32 accounts the pair still shows up in 39 of 40 runs. By 96 accounts it’s down to two. The blue points on the left show how much more often the model answers correctly if it sees the note early.<small>Deeper Can Be Better · Figure 3, page 4</small></figcaption></figure></details>
+<p>In our experiment we knew which two documents to put together. How do you find the update to <a href="/mlwebsite/2026/11/19/seven-summaries.html">a flight you booked three weeks ago</a> if the whole message reads “Can you move it to Saturday?”</p>
+<p class="ref"><em>Paper</em> · <em>Deeper Can Be Better: Join Level Governs Hierarchical LLM Memory</em>.</p></div>
+</section>]]></content><author><name>Neel Marripalapu</name></author><category term="long-context-memory" /><category term="experiment-walkthrough" /><summary type="html"><![CDATA[Gemini said it didn’t know the answer 37 times. According to the program we’d written to check its notes, it had copied down the answer every time.]]></summary></entry><entry><title type="html">Two Ways to Say B</title><link href="https://edisonly1.github.io/mlwebsite/2026/08/29/two-bit-game.html" rel="alternate" type="text/html" title="Two Ways to Say B" /><published>2026-08-29T00:00:00-04:00</published><updated>2026-08-29T00:00:00-04:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/08/29/two-bit-game</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/08/29/two-bit-game.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>For simplicity, let’s consider a negotiation in which there are three contracts on the table and we each get two digits to say which one we want. That gives us four possible messages for three contracts. I’m buying, you’re selling, and we’ve agreed to let the middle contract have the spare message.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Message</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<p>We’ll take turns sending one digit at a time, starting with me. Each player can see what the other has sent so far. You win if the deal you offer matches the one I ask for. In the practice round, see if you can work out what we’ll agree on before either of us sends a second digit.</p>
+<section hidden="" class="exbox trial" aria-label="A practice round with all four codes" data-play="round"><div class="exfacts"><div>Buyer<b data-part="request">_ _</b></div><div>Supplier<b data-part="offer">_ _</b></div></div><div class="exanswer" aria-live="polite" data-part="result"></div><div class="exrow"><button type="button" data-action="next" class="primary">Start negotiating</button><button type="button" data-action="reset" class="quiet">Replay</button></div></section>
+<p>After my 1 I can still ask for B or C, and after your 0 you can offer A or B. We’ve already settled on B, the only deal we have in common, although it’ll come out as 10 on my side of the table and 01 on yours.</p>
+<p>Cross out 10 on your side for a moment. You didn’t use it in the practice round, and looking down the table you can still find a way to offer every deal.</p>
+<p>This time I’m playing against you. Because I get to see your first digit before I have to send my second, I can ask for a deal you can’t offer if there is one. Try opening with each digit, then put 10 back and play again.</p>
+<section class="exbox " aria-label="Your turn as the supplier" data-lab="game" hidden=""><div class="exhead">Your turn as the supplier</div><div class="exrow"><label>Supplier messages<select data-in="ban"><option value="10">Remove 10</option><option value="01">Remove 01</option><option value="">Keep all four</option></select></label><label>Buyer timing<select data-in="timing"><option value="late">One digit at a time</option><option value="early">See both digits first</option></select></label></div><div class="exkey"><span data-v="key0">00 → A</span><span data-v="key1">01 → B</span><span data-v="key2">10 → B</span><span data-v="key3">11 → C</span></div><div class="exfacts"><div>Buyer’s request<b data-v="buyer"></b></div><div>Your offer<b data-v="supplier"></b></div></div><div class="exsmall" data-v="step"></div><div class="exrow"><button type="button" data-do="0">Send 0</button><button type="button" data-do="1">Send 1</button><button type="button" data-do="reset">Play again</button></div><div class="exanswer" aria-live="polite" data-v="msg"></div></section>
+<h3>Suppose I start with 1</h3>
+<p>If I send 0 next, I’ve asked for B. If I send 1, I’ve asked for C. Which of those can you still offer once I’ve seen your first digit?</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>First bit</th>
+<th>Original</th>
+<th>Delete 10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>A, B</td>
+<td>A, B</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>B, C</td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you start with 0, I can ask for C, and if you start with 1, I can ask for B. With <code>10</code> crossed out, you have to rule out one of those deals before I’ve committed to either.</p>
+<figure style="max-width:404px"><div class="snap"><img src="/mlwebsite/images/blog/contracts.png" alt="The left branch leads to A and B. The right leads to B and C. Contract B can be selected after either first bit." decoding="async" /></div><figcaption>The two circled leaves both lead to contract B. Try covering one with your thumb before you choose the first bit.<small>Semantic Multiplicity Creates Strategic Flexibility in Streaming AI Agents · Figure 1a, page 2</small></figcaption></figure>
+<p>Once you put 10 back you can win by copying whatever I send, one digit at a time. In particular, if I start with 1 you can safely send back a 1, knowing you can still offer B as well as C.</p>
+<p>Try “See both digits first.” Now you can get by with either spelling of B because you know which deal I want before you commit to anything.</p>
+<h3>Where this comes up in a chat</h3>
+<p>It’s a little easier to see where this comes up in a negotiation if you write out an offer both ways, “200 units at $95 each” and “$95 each for 200 units.” What can the buyer do with the first half of each message? We <a href="/mlwebsite/2026/12/13/two-quotes.html">paused a supplier halfway through a quote</a> to find out.</p>
+<details class="worked"><summary>Find every first move that still lets you win in Python</summary><p>Your friend opened with 1, so the rest of your message has to leave B and C available. Try removing 01 instead and changing the required contracts to A and B.</p><pre class="python"><code>offers = {"00": "A", "01": "B", "10": "B", "11": "C"}
+
+def safe_moves(book):
+    moves = []
+    for first in "01":
+        left = {v for k, v in book.items() if k[0] == first}
+        if {"B", "C"} &lt;= left:
+            moves.append(first)
+    return moves
+
+print(safe_moves(offers))
+del offers["10"]
+print(safe_moves(offers))</code></pre><p><strong>Output</strong></p><pre><code>['1']
+[]</code></pre></details>
+<p class="ref"><em>Paper</em> · <em>Semantic Multiplicity Creates Strategic Flexibility in Streaming AI Agents</em>.</p></div>
+</section>]]></content><author><name>Andrew Kim</name></author><category term="streaming-agents" /><category term="two-player-game" /><summary type="html"><![CDATA[If I say 10 and you say 01, we’ve agreed on contract B. Depending on how we take turns, we can figure that out halfway through the negotiation.]]></summary></entry><entry><title type="html">The One Minute That Changes the Answer</title><link href="https://edisonly1.github.io/mlwebsite/2026/08/17/touching-intervals.html" rel="alternate" type="text/html" title="The One Minute That Changes the Answer" /><published>2026-08-17T00:00:00-04:00</published><updated>2026-08-17T00:00:00-04:00</updated><id>https://edisonly1.github.io/mlwebsite/2026/08/17/touching-intervals</id><content type="html" xml:base="https://edisonly1.github.io/mlwebsite/2026/08/17/touching-intervals.html"><![CDATA[<section class="mlnote">
+<div class="copy"><p>My class starts at noon and yours starts at three. One thing to notice is that I can let my class out a minute early or run a minute late and in either case it’s easy to tell whether we’ve double-booked the room. The case we had trouble with in a programming assignment was the one where I finish on time.</p>
+<p>For example, imagine running the app on a pair of classes, one from noon to three and the other from three to six. Counting the hours from noon gives us <code>[0, 3]</code> and <code>[3, 6]</code>. This was one of the cases we gave a coding assistant.</p>
+<p>The two versions of the rule differ by an equals sign.</p>
+<pre class="python"><code>next_start &lt;= current_end  # merge when they touch
+next_start &lt; current_end   # keep touching intervals separate</code></pre>
+<p>On those two bookings our program returned <code>[0, 6]</code>, one continuous reservation from noon to six. The grader wanted the two reservations back separately, so for this assignment we’d keep the second line.</p>
+<p>If the first class lets out at 2:59, both versions leave the bookings alone. If it runs until 3:01, both merge them. Go through all 121 possible end times a minute apart from two to four and the one time you can tell the programs apart is 3:00.</p>
+<details class="worked"><summary>Try a test suite that misses the bug in Python</summary><p>Here the end of the first class can be any minute from 2 to 4 p.m. Leave out exactly 3 p.m. and both rules agree on all 120 remaining cases.</p><pre class="python"><code>start = 3 * 60
+ends = range(2 * 60, 4 * 60 + 1)
+
+def disagree(end):
+    return (start &lt;= end) != (start &lt; end)
+
+print([end for end in ends if end != start and disagree(end)])
+print([end for end in ends if disagree(end)])</code></pre><p><strong>Output</strong></p><pre><code>[]
+[180]</code></pre></details>
+<h3>How much does a hint give away?</h3>
+<p>We tried three versions of each assignment, starting with the description that left the rule out. In the second we gave a hint along the lines of “pay special attention to intervals that touch,” and in the third we told the assistant to keep those intervals separate.</p>
+<p>In <a href="/mlwebsite/2026/07/31/comparing-editors.html">an earlier post</a> we looked at what happened when we reminded the assistant to read the test report. Here we tried adding the reminder to each of the three versions. With the rule missing, it raised the share of tests passed by about 37 percentage points on average.</p>
+<p>The hint narrowed the search to one minute without saying what to do at that minute. With the hint in place, the results were too close to tell whether reminding the assistant to read the report helped.</p>
+<details class="worked extra"><summary>Compare all three versions of the assignment</summary><figure style="max-width:384px;margin-inline:auto"><div class="snap"><img alt="Effect of asking an editor to read the report on the share of tests passed, with task descriptions ranging from minimal to explicit." src="/mlwebsite/images/blog/intervals.png" /></div><figcaption>The gray dots are the individual programs and the purple dots are the averages. Moving from the first column to the second means telling the editor there’s a choice to make, without saying which choice the tests expect.<small>Better at Improving? · Figure 4a, page 9</small></figcaption></figure></details>
+<details class="worked"><summary>A twenty-minute booking from 1:50 to 1:10 a.m.</summary><p>A scheduling oddity for anyone trying this in Python. On the night the clocks go back in New York, you can book a room from 1:50 a.m. to 1:10 a.m. and have it for twenty minutes. Python calls the setting that distinguishes the first 1:10 from the second <a href="https://peps.python.org/pep-0495/">fold</a>.</p><div class="followup" data-demonstration="24"><p style="font-size:inherit;line-height:inherit">Subtract those times in Python using the same New York time zone object and you get <strong>−40 minutes</strong>. In UTC the booking runs from 05:50 to 06:10, which gives you the <strong>20 minutes</strong> you spent in the room.</p>
+<details class="worked extra"><summary>Follow the booking through the clock change</summary><div class="table" tabindex="0"><table><thead><tr><th>New York, Nov 2, 2025</th><th>UTC</th></tr></thead><tbody><tr><td>First 1:50 a.m.</td><td>05:50</td></tr><tr><td>Second 1:10 a.m.</td><td>06:10</td></tr></tbody></table></div><p>When the two times share a time zone object, <a href="https://docs.python.org/3/library/datetime.html#datetime-objects">Python subtracts the local clock readings</a> without adjusting for the change in offset. The UTC clock keeps running through the change.</p><pre class="python"><code>from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+ny = ZoneInfo('America/New_York')
+start = datetime(2025, 11, 2, 1, 50, tzinfo=ny, fold=0)
+end = datetime(2025, 11, 2, 1, 10, tzinfo=ny, fold=1)
+print(start, end)
+print('Local clock subtraction:', (end - start).total_seconds()/60)
+a = start.astimezone(timezone.utc)
+b = end.astimezone(timezone.utc)
+print(a, b)
+print('Elapsed minutes:', (b - a).total_seconds()/60)</code></pre><small style="display:block;margin-top:1em;color:#526578;font:13px system-ui">Python date and time example</small></details></div>
+</details>
+<p class="ref"><em>Paper</em> · <em>Better at Improving? Separating Inheritance from Further Improvement in Coding Agents</em>.</p></div>
+</section>]]></content><author><name>Edison Yang</name></author><category term="coding-agents" /><category term="code-puzzle" /><summary type="html"><![CDATA[If your class starts at three, I can try 120 different end times for mine and learn nothing about how the calendar handles back-to-back classes. All I have to do is leave out three o’clock.]]></summary></entry></feed>

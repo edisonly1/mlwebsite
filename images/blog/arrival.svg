@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="217" viewBox="0 0 720 217" role="img"><title>The first state claims the cache entry</title><desc>A first makes search skip B, where a known continuation succeeds. B first allows that continuation to run.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415d70"/></marker></defs><rect width="100%" height="100%" fill="white"/><text x="100" y="30" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="650" fill="#415d70" text-anchor="middle">First to arrive</text>
+<text x="321" y="30" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="650" fill="#415d70" text-anchor="middle">Same printed key</text>
+<text x="563" y="30" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="650" fill="#415d70" text-anchor="middle">Known continuation</text>
+<rect x="16" y="47" width="168" height="62" rx="7" fill="#e9f1fa" stroke="none" stroke-width="1"/>
+<text x="100" y="84.12" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="650" fill="#244e8b" text-anchor="middle">Keep A</text>
+<path d="M190 78 L222 78" stroke="#415d70" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arrow)" stroke-dasharray="none"/>
+<rect x="230" y="47" width="174" height="62" rx="7" fill="#f2f5f8" stroke="none" stroke-width="1"/>
+<text x="317" y="84.12" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="650" fill="#415d70" text-anchor="middle">Skip B</text>
+<path d="M409 78 L439 78" stroke="#415d70" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arrow)" stroke-dasharray="none"/>
+<rect x="447" y="47" width="255" height="62" rx="7" fill="#fceada" stroke="none" stroke-width="1"/>
+<text x="574.5" y="84.46000000000001" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="650" fill="#9e410c" text-anchor="middle">Fails on A</text>
+<rect x="16" y="137" width="168" height="62" rx="7" fill="#e9f1fa" stroke="none" stroke-width="1"/>
+<text x="100" y="174.12" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="650" fill="#244e8b" text-anchor="middle">Keep B</text>
+<path d="M190 168 L222 168" stroke="#415d70" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arrow)" stroke-dasharray="none"/>
+<rect x="230" y="137" width="174" height="62" rx="7" fill="#f2f5f8" stroke="none" stroke-width="1"/>
+<text x="317" y="174.12" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="650" fill="#415d70" text-anchor="middle">Skip A</text>
+<path d="M409 168 L439 168" stroke="#415d70" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arrow)" stroke-dasharray="none"/>
+<rect x="447" y="137" width="255" height="62" rx="7" fill="#e1f2ec" stroke="none" stroke-width="1"/>
+<text x="574.5" y="174.46" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="650" fill="#006957" text-anchor="middle">Works on B</text></svg>
