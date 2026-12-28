@@ -1,6 +1,6 @@
 # Research group website
 
-Visit **[website URL](#)** 🚀
+Visit **[edisonly1.github.io/mlwebsite](https://edisonly1.github.io/mlwebsite)** 🚀
 
 Website of a student-led machine learning research group, built with the
 [Lab Website Template](https://github.com/greenelab/lab-website-template)
