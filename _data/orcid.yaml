@@ -1,0 +1,10 @@
+# ORCID iDs whose public works should be listed automatically on the Research page.
+# Only add members who want all of their ORCID works shown.
+#
+# To use, delete the "[]" line at the bottom and add entries such as:
+#
+# - orcid: 0000-0000-0000-0000
+#
+# Leave as "[]" to list only the papers in sources.yaml.
+
+[]

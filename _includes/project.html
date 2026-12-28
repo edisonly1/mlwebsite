@@ -1,0 +1,81 @@
+{% comment %}
+  research project with an experimental figure and GitHub link.
+  usually rendered from /_data/projects.yaml with list.html, e.g.
+  {% include list.html data="projects" component="project" %}
+  parameters:
+    title, subtitle, description (Markdown)
+    image: figure to show (never cropped)
+    caption: figure caption (Markdown)
+    repo: GitHub owner/repo -> GitHub button, plus the repo's topics as tags
+    buttons: extra links, list of { type, link, text } (types in /_data/types.yaml)
+    link: optional page or URL for the title and figure
+    tags: list of keywords
+{% endcomment %}
+
+<div class="project"{% unless include.image %} data-no-figure{% endunless %}>
+  {% if include.image %}
+    <figure class="project-figure">
+      <a
+        {% if include.link %}
+          href="{{ include.link | relative_url | uri_escape }}"
+        {% endif %}
+        aria-label="{{ include.title | default: "project figure" | regex_strip }}"
+      >
+        <img
+          src="{{ include.image | relative_url | uri_escape }}"
+          alt="{{ include.caption | default: include.title | default: "project figure" | regex_strip }}"
+          loading="lazy"
+          {% include fallback.html %}
+        >
+      </a>
+      {% if include.caption %}
+        <figcaption class="project-caption">
+          {{ include.caption | markdownify | remove: "<p>" | remove: "</p>" }}
+        </figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+
+  <div class="project-text">
+    <a
+      class="project-title"
+      {% if include.link %}
+        href="{{ include.link | relative_url | uri_escape }}"
+      {% endif %}
+    >
+      {{- include.title -}}
+    </a>
+
+    {% if include.subtitle %}
+      <span class="project-subtitle">{{ include.subtitle }}</span>
+    {% endif %}
+
+    {% if include.description %}
+      <p class="project-description">
+        {{ include.description | markdownify | remove: "<p>" | remove: "</p>" }}
+      </p>
+    {% endif %}
+
+    {% if include.repo or include.buttons.size > 0 %}
+      <div class="project-buttons">
+        {% if include.repo %}
+          {% include button.html type="github" link=include.repo text=include.repo style="bare" %}
+        {% endif %}
+        {% for button in include.buttons %}
+          {%
+            include button.html
+            type=button.type
+            icon=button.icon
+            text=button.text
+            link=button.link
+            style="bare"
+          %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if include.tags or include.repo %}
+      {% include tags.html tags=include.tags repo=include.repo link="research" %}
+    {% endif %}
+  </div>
+</div>

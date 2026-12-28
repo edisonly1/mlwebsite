@@ -1,0 +1,33 @@
+---
+layout: default
+---
+
+{% assign type = site.data.types[page.role] %}
+{% assign role = page.description | default: type.description %}
+
+<h1>{{ page.name }}</h1>
+
+<p class="member-meta">
+  {{- role -}}
+  {%- if role and page.affiliation %} · {% endif -%}
+  {{- page.affiliation -}}
+</p>
+
+{% if page.links %}
+  <div class="member-links">
+    {% for link in page.links %}
+      {% assign key = link[0] %}
+      {% assign value = link[1] %}
+      {% include button.html type=key link=value style="bare" %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% if page.interests.size > 0 %}
+  <p class="member-interests">
+    <span class="member-interests-label">Research interests:</span>
+    {{ page.interests | join: " · " }}
+  </p>
+{% endif %}
+
+{{ content }}

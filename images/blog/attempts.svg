@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img"><title>Best of many independent trials</title><desc>Each attempt has probability 0.05. Fourteen attempts give a 51.2 percent chance of at least one success and fifty give 92.3 percent.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415d70"/></marker></defs><rect width="100%" height="100%" fill="white"/><path d="M72 274 L672 274" stroke="#ccd9df" stroke-width="1.4" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<text x="59" y="280" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500" fill="#415d70" text-anchor="end">0%</text>
+<path d="M72 219 L672 219" stroke="#ccd9df" stroke-width="1.4" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<text x="59" y="225" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500" fill="#415d70" text-anchor="end">25%</text>
+<path d="M72 164 L672 164" stroke="#798b9a" stroke-width="1.4" stroke-linecap="round" fill="none"  stroke-dasharray="4 4"/>
+<text x="59" y="170" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500" fill="#415d70" text-anchor="end">50%</text>
+<path d="M72 109 L672 109" stroke="#ccd9df" stroke-width="1.4" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<text x="59" y="115" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500" fill="#415d70" text-anchor="end">75%</text>
+<path d="M72 54 L672 54" stroke="#ccd9df" stroke-width="1.4" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<text x="59" y="60" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500" fill="#415d70" text-anchor="end">100%</text>
+<text x="72" y="301" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" fill="#415d70" text-anchor="middle">0</text>
+<text x="192" y="301" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" fill="#415d70" text-anchor="middle">10</text>
+<text x="312" y="301" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" fill="#415d70" text-anchor="middle">20</text>
+<text x="432" y="301" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" fill="#415d70" text-anchor="middle">30</text>
+<text x="552" y="301" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" fill="#415d70" text-anchor="middle">40</text>
+<text x="672" y="301" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" fill="#415d70" text-anchor="middle">50</text>
+<text x="372" y="334" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#415d70" text-anchor="middle">Independent attempts</text>
+<text x="360" y="27" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#152e49" text-anchor="middle">Chance of at least one success</text>
+<path d="M72 274 L84 263 L96 252.54999999999998 L108 242.62249999999997 L120 233.19137499999997 L132 224.23180624999995 L144 215.72021593749997 L156 207.63420514062494 L168 199.95249488359372 L180 192.65487013941402 L192 185.7221266324433 L204 179.13602030082114 L216 172.87921928578007 L228 166.93525832149106 L240 161.28849540541648 L252 155.92407063514565 L264 150.82786710338837 L276 145.98647374821897 L288 141.387150060808 L300 137.0177925577676 L312 132.86690292987922 L324 128.92355778338526 L336 125.17737989421599 L348 121.6185108995052 L360 118.23758535452993 L372 115.02570608680344 L384 111.97442078246326 L396 109.0756997433401 L408 106.32191475617307 L420 103.70581901836442 L432 101.2205280674462 L444 98.85950166407386 L456 96.61652658087019 L468 94.48570025182667 L480 92.46141523923535 L492 90.53834447727357 L504 88.71142725340988 L516 86.97585589073938 L528 85.32706309620244 L540 83.76070994139229 L552 82.27267444432266 L564 80.85904072210656 L576 79.51608868600124 L588 78.24028425170115 L600 77.02827003911611 L612 75.87685653716031 L624 74.78301371030227 L636 73.74386302478715 L648 72.75666987354782 L660 71.81883637987042 L672 70.9278945608769" stroke="#006957" stroke-width="3.4" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<path d="M240 161.28849540541648 L240 274" stroke="#415d70" stroke-width="1.4" stroke-linecap="round" fill="none"  stroke-dasharray="4 5"/>
+<circle cx="240" cy="161.28849540541648" r="6" fill="#006957" stroke="#ffffff" stroke-width="1.7"/>
+<path d="M672 70.9278945608769 L672 274" stroke="#415d70" stroke-width="1.4" stroke-linecap="round" fill="none"  stroke-dasharray="4 5"/>
+<circle cx="672" cy="70.9278945608769" r="6" fill="#006957" stroke="#ffffff" stroke-width="1.7"/>
+<text x="228" y="131" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#006957" text-anchor="end">14 tries</text>
+<text x="228" y="151" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#006957" text-anchor="end">51.2%</text>
+<text x="659" y="58" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#006957" text-anchor="end">50 tries · 92.3%</text></svg>
