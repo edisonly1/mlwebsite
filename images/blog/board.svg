@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" role="img"><title>Black places a disc on c4</title><desc>The disc on d4 flips from white to black. Since the turn also changes, d4 remains an opponent disc in both positions.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415d70"/></marker></defs><rect width="100%" height="100%" fill="white"/><text x="194" y="31" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="650" fill="#152e49" text-anchor="middle">Black to move</text>
+<text x="111" y="68" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="650" fill="#415d70" text-anchor="middle">c</text>
+<text x="193" y="68" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="650" fill="#415d70" text-anchor="middle">d</text>
+<text x="275" y="68" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="650" fill="#415d70" text-anchor="middle">e</text>
+<text x="46" y="129" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="650" fill="#415d70" text-anchor="middle">4</text>
+<text x="46" y="211" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="650" fill="#415d70" text-anchor="middle">5</text>
+<rect x="70" y="81" width="246" height="164" rx="3" fill="#24735e" stroke="none" stroke-width="1"/>
+<path d="M152 81 L152 245" stroke="#c3e7da" stroke-width="1" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<path d="M234 81 L234 245" stroke="#c3e7da" stroke-width="1" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<path d="M70 163 L316 163" stroke="#c3e7da" stroke-width="1" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<rect x="155" y="84" width="76" height="76" rx="1" fill="none" stroke="#ffd769" stroke-width="4"/>
+<circle cx="193" cy="122" r="28" fill="#fffdf4" stroke="#143a32" stroke-width="1.2"/>
+<circle cx="275" cy="122" r="28" fill="#17242d" stroke="#143a32" stroke-width="1.2"/>
+<circle cx="193" cy="204" r="28" fill="#17242d" stroke="#143a32" stroke-width="1.2"/>
+<circle cx="275" cy="204" r="28" fill="#fffdf4" stroke="#143a32" stroke-width="1.2"/>
+<text x="193" y="281" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="650" fill="#152e49" text-anchor="middle">d4 belongs to White</text>
+<text x="193" y="307" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="620" fill="#006957" text-anchor="middle">Opponent’s disc</text>
+<text x="544" y="31" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="650" fill="#152e49" text-anchor="middle">White to move</text>
+<text x="461" y="68" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="650" fill="#415d70" text-anchor="middle">c</text>
+<text x="543" y="68" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="650" fill="#415d70" text-anchor="middle">d</text>
+<text x="625" y="68" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="650" fill="#415d70" text-anchor="middle">e</text>
+<text x="396" y="129" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="650" fill="#415d70" text-anchor="middle">4</text>
+<text x="396" y="211" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="650" fill="#415d70" text-anchor="middle">5</text>
+<rect x="420" y="81" width="246" height="164" rx="3" fill="#24735e" stroke="none" stroke-width="1"/>
+<path d="M502 81 L502 245" stroke="#c3e7da" stroke-width="1" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<path d="M584 81 L584 245" stroke="#c3e7da" stroke-width="1" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<path d="M420 163 L666 163" stroke="#c3e7da" stroke-width="1" stroke-linecap="round" fill="none"  stroke-dasharray="none"/>
+<rect x="505" y="84" width="76" height="76" rx="1" fill="none" stroke="#ffd769" stroke-width="4"/>
+<circle cx="461" cy="122" r="28" fill="#17242d" stroke="#143a32" stroke-width="1.2"/>
+<circle cx="543" cy="122" r="28" fill="#17242d" stroke="#143a32" stroke-width="1.2"/>
+<circle cx="625" cy="122" r="28" fill="#17242d" stroke="#143a32" stroke-width="1.2"/>
+<circle cx="543" cy="204" r="28" fill="#17242d" stroke="#143a32" stroke-width="1.2"/>
+<circle cx="625" cy="204" r="28" fill="#fffdf4" stroke="#143a32" stroke-width="1.2"/>
+<text x="543" y="281" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="650" fill="#152e49" text-anchor="middle">d4 belongs to Black</text>
+<text x="543" y="307" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="620" fill="#006957" text-anchor="middle">Opponent’s disc</text></svg>

@@ -1,0 +1,123 @@
+# Publications listed on the Research page, one entry per paper, in the order
+# they should appear (newest first). "type" decides the section:
+#   type: conference  -> Conference Papers
+#   type: workshop    -> Workshop Papers
+#   (no type)         -> Other Papers (only shown if there are any)
+#
+# Each paper shows: title, authors, venue and year, an optional summary, and
+# PDF · Code links. Leave a link out and it is simply not shown.
+#
+# With a DOI, the title, authors and year are fetched automatically by the cite
+# process (see README); for arXiv papers use their arXiv DOI:
+#
+# - id: doi:10.48550/arXiv.2401.00001
+#   type: workshop
+#   venue: EconML @ NeurIPS              # workshop @ conference; the year is added
+#   year: 2026                             # optional: overrides the fetched year
+#   summary: TL;DR, ~15-25 words: "<Method> does X, <result>." or "We ..."  # optional
+#   pdf: https://arxiv.org/pdf/2401.00001
+#   code: https://github.com/your-org/your-repo
+#
+# Without a DOI (e.g. an OpenReview paper), write the details yourself:
+#
+# - title: Paper title
+#   authors: [First Author, Second Author]
+#   type: conference
+#   venue: ICLR
+#   year: 2026                             # shown after the venue: "ICLR 2026"
+#   link: https://openreview.net/forum?id=...   # optional: link for the title
+#   pdf: ...                               # optional, as above (also code, summary)
+#
+# Full docs: https://greene-lab.gitbook.io/lab-website-template-docs/basics/citations
+#
+# PLACEHOLDER: everything below is real except the code links, which are still
+# placeholders. Replace them, or delete a code line if a paper has no code.
+
+# Conference papers
+
+- title: "Better at Improving? Separating Inheritance from Further Improvement in Coding Agents"
+  authors:
+    - Edison Yang
+    - Akshaj Agadi
+    - Neel Marripalapu
+    - Ishaan Agarwal
+    - Luke Wu
+    - Santosh Balachandra
+    - Daniel Li
+  type: conference
+  venue: ICLR
+  year: 2027
+  summary: "Nested replay tests whether self-improving coding agents are getting better at improving or just keeping earlier gains, and shows inherited gains can explain most of their progress."
+  pdf: papers/ICLR.pdf
+  group: featured
+  image: images/papers/iclr-2027-teaser.png   # source: /_figures/iclr-2027-teaser.svg
+  image_alt: "Overview figure in three panels. Self-improving lineage: improver M0 self-edits into M1, whose task agents score 0.84 instead of 0.55; is M1 better at improving or just keeping its head start? Nested replay: original and updated editors revise copies of the same starting setup, and the resulting task agents are scored on the same tasks and compared. What it reveals: on MiMo-V2.5 the gap between successors is 0.293 when each edits itself, against a head start of 0.297, and 0.031 from the same start."
+  code: https://example.org/code
+
+- title: "What an Evaluation Conclusion Requires: Compiling AI Evaluation Claims into Sufficient Co-Observation Designs"
+  authors:
+    - Akshaj Agadi
+    - Neel Marripalapu
+    - Edison Yang
+  type: conference
+  venue: AAAI
+  year: 2027
+  summary: "Claim-ID checks whether a new model actually fixed its predecessor's mistakes, using existing test results where possible and the cheapest extra tests otherwise."
+  pdf: papers/AAAI.pdf
+  group: featured
+  image: images/papers/aaai-2027-teaser.png   # source: /_figures/aaai-2027-teaser.svg
+  image_alt: "Overview figure in three panels. Reported accuracies: two models score 86.2% and 87.2% on 500 questions, which allows a repair rate anywhere from 1% to 13.8%, so whether the upgrade fixes more than 10% of questions stays open. Claim-ID: match the answers question by question, then Group, Identify, Bound, Decide and Plan. Certified conclusion: the matched repair rate is 1.6%, which is negligible; across 8,700 HELM Lite comparisons, accuracies alone settle 31% and matching settles the rest."
+  code: https://example.org/code
+
+# Workshop papers
+
+- title: "Semantic Multiplicity Creates Strategic Flexibility in Streaming AI Agents"
+  authors:
+    - Andrew Kim
+    - Puneeth Chandrasekaran
+    - Abhineil Gotur
+    - Ishaan Agarwal
+  type: workshop
+  venue: EconML @ NeurIPS
+  year: 2026
+  summary: "When the other side can reply mid-message, AI agents gain bargaining power from having several ways to word the same offer."
+  pdf: papers/econml_cr_kim_chandrasekaran_gotur_agarwal.pdf
+  code: https://example.org/code
+
+- title: "Deeper Can Be Better: Join Level Governs Hierarchical LLM Memory"
+  authors:
+    - Edison Yang
+    - Neel Marripalapu
+    - Akshaj Agadi
+    - Puneeth Chandrasekaran
+    - Ishaan Agarwal
+  type: workshop
+  venue: LCFM @ NeurIPS
+  year: 2026
+  summary: "For AI memory that summarizes long histories in stages, how early related facts are combined can matter more for accuracy than how much is compressed."
+  pdf: papers/LCFM.pdf
+  code: https://example.org/code
+
+- title: "When String Matching Stands In for a Knowledge Base: A Role-Aware Audit of WikiBigEdit"
+  authors:
+    - Akshaj Agadi
+    - Neel Marripalapu
+    - Edison Yang
+  type: workshop
+  venue: AKBC @ EMNLP
+  year: 2026
+  summary: "We audit WikiBigEdit, a benchmark for updating facts in language models, and find more than one in five sampled examples have broken or misattributed facts."
+  pdf: papers/AKBC.pdf
+  code: https://example.org/code
+
+- title: "ProofGate: A Reproducible Audit of Faithfulness, Alignment, and Vacuity in State-of-the-Art Lean Theorem Provers"
+  authors:
+    - Edison Yang
+    - Rithik Satarla
+    - Neel Marripalapu
+  type: workshop
+  venue: AI4Math @ ICML
+  year: 2026
+  summary: "ProofGate checks whether AI-generated math proofs are valid and prove the intended problem, uncovering issues in three leading theorem provers that pass rates miss."
+  pdf: papers/ICML.pdf
+  code: https://example.org/code

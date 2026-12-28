@@ -1,0 +1,29 @@
+# Research projects. Empty for now: while this list is empty, the Research page
+# shows only Publications. Add a project below to show a Projects section there.
+#
+# Fields (all optional except title):
+#   title:        project name
+#   subtitle:     one short line, e.g. who leads it and when it started
+#   image:        an experimental figure: plot, diagram or sample outputs
+#                 (e.g. images/projects/my-project.png); shown whole, never cropped
+#   caption:      what the figure shows; Markdown allowed
+#   description:  1-2 sentences; Markdown allowed
+#   repo:         GitHub owner/repo -> a GitHub button, plus the repo's topics as tags
+#   buttons:      extra links, e.g.
+#                   - type: paper        # types are listed in /_data/types.yaml
+#                     link: https://arxiv.org/abs/...
+#                   - type: website
+#                     link: https://...
+#   link:         optional page or URL for the title and figure
+#   tags:         list of keywords
+#
+# Example (remove the "[]" line below when you add the first project):
+#
+# - title: My project
+#   subtitle: Led by A. Student · started March 2027
+#   image: images/projects/my-project.png
+#   caption: Test accuracy vs. training steps for ...
+#   description: We study ...
+#   repo: your-org/your-repo
+
+[]

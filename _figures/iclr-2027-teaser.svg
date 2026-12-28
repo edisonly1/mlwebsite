@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!--
+Teaser for "Better at Improving?" (ICLR 2027), in the style of a paper overview figure.
+Exported to /images/papers/iclr-2027-teaser.png. Sources in the paper: lineage example 0.55 -> 0.84 (Sec. 2);
+nested replay steps (Fig. 2); gap 0.293 vs head start 0.297 and same-start gap 0.031 on MiMo-V2.5 (Sec. 1, Fig. 1b-c);
+1 of 101 runs (Sec. 1); revision request closes most of the gap on two models (abstract).
+-->
+<defs>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.16"/></filter>
+<filter id="shs" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+<linearGradient id="rb-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ccfbf1" stop-opacity="1"/><stop offset="1" stop-color="#5eead4" stop-opacity="1"/></linearGradient>
+<linearGradient id="rbb-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity="1"/><stop offset="1" stop-color="#0d9488" stop-opacity="1"/></linearGradient>
+<linearGradient id="rb-plum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fae8f5" stop-opacity="1"/><stop offset="1" stop-color="#e9a8d6" stop-opacity="1"/></linearGradient>
+<linearGradient id="rbb-plum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a8d6" stop-opacity="1"/><stop offset="1" stop-color="#a23b8c" stop-opacity="1"/></linearGradient>
+<linearGradient id="selfedit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d9488" stop-opacity="1"/><stop offset="1" stop-color="#a23b8c" stop-opacity="1"/></linearGradient>
+<marker id="ma23b8c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#a23b8c"/></marker>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffedd5" stop-opacity="1"/><stop offset="1" stop-color="#fdba74" stop-opacity="1"/></linearGradient>
+<linearGradient id="fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a" stop-opacity="1"/><stop offset="1" stop-color="#fbbf24" stop-opacity="1"/></linearGradient>
+<linearGradient id="fork" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#93c5fd" stop-opacity="0.5"/><stop offset="1" stop-color="#3b82f6" stop-opacity="1"/></linearGradient>
+<marker id="m0d9488" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0d9488"/></marker>
+<marker id="m1e3a8a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1e3a8a"/></marker>
+<linearGradient id="bar1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a8d6" stop-opacity="1"/><stop offset="1" stop-color="#a23b8c" stop-opacity="1"/></linearGradient>
+<linearGradient id="bar2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd" stop-opacity="1"/><stop offset="1" stop-color="#1e40af" stop-opacity="1"/></linearGradient>
+<linearGradient id="fi-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ccfbf1" stop-opacity="1"/><stop offset="1" stop-color="#5eead4" stop-opacity="1"/></linearGradient>
+<linearGradient id="fi-plum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fae8f5" stop-opacity="1"/><stop offset="1" stop-color="#e9a8d6" stop-opacity="1"/></linearGradient>
+<linearGradient id="fi-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe" stop-opacity="1"/><stop offset="1" stop-color="#93c5fd" stop-opacity="1"/></linearGradient>
+<linearGradient id="chev1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fcd34d" stop-opacity="1"/><stop offset="1" stop-color="#60a5fa" stop-opacity="1"/></linearGradient>
+<linearGradient id="chev2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa" stop-opacity="1"/><stop offset="1" stop-color="#4ade80" stop-opacity="1"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<rect x="24" y="24" width="436" height="852" rx="20" fill="#fffbeb" stroke="#f3d27a" stroke-width="2.5" stroke-dasharray="10 6"/>
+<path d="M25.5,82 V44 a18.5,18.5 0 0 1 18.5,-18.5 H440 a18.5,18.5 0 0 1 18.5,18.5 V82 Z" fill="#fdeeb5"/>
+<line x1="25.5" y1="82" x2="458.5" y2="82" stroke="#f3d27a" stroke-width="2"/>
+<text x="242.0" y="63" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" font-style="normal" fill="#7c4a03" text-anchor="middle" >Self-improving lineage</text>
+<text x="242.0" y="122" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="400" font-style="italic" fill="#78716c" text-anchor="middle" >each improver edits a copy of itself</text>
+<g transform="translate(128,222) scale(1.0)" filter="url(#sh)"><line x1="0" y1="-46" x2="0" y2="-33" stroke="#0d9488" stroke-width="4"/><circle cx="0" cy="-50" r="7" fill="url(#rbb-teal)" stroke="#0d9488" stroke-width="2"/><rect x="-46" y="-14" width="10" height="26" rx="4" fill="url(#rbb-teal)"/><rect x="36" y="-14" width="10" height="26" rx="4" fill="url(#rbb-teal)"/><path d="M-30,52 V40 a12,12 0 0 1 12,-12 H18 a12,12 0 0 1 12,12 V52 Z" fill="url(#rbb-teal)" stroke="#0d9488" stroke-width="2"/><rect x="-38" y="-34" width="76" height="58" rx="18" fill="url(#rb-teal)" stroke="#0d9488" stroke-width="2.5"/><rect x="-28" y="-22" width="56" height="28" rx="12" fill="#1e293b"/><circle cx="-12" cy="-8" r="5.5" fill="#67e8f9"/><circle cx="12" cy="-8" r="5.5" fill="#67e8f9"/><circle cx="-10.5" cy="-9.5" r="1.8" fill="#ffffff"/><circle cx="13.5" cy="-9.5" r="1.8" fill="#ffffff"/><path d="M-9,14 Q0,19 9,14" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/></g>
+<g transform="translate(356,222) scale(1.0)" filter="url(#sh)"><line x1="0" y1="-46" x2="0" y2="-33" stroke="#a23b8c" stroke-width="4"/><circle cx="0" cy="-50" r="7" fill="url(#rbb-plum)" stroke="#a23b8c" stroke-width="2"/><rect x="-46" y="-14" width="10" height="26" rx="4" fill="url(#rbb-plum)"/><rect x="36" y="-14" width="10" height="26" rx="4" fill="url(#rbb-plum)"/><path d="M-30,52 V40 a12,12 0 0 1 12,-12 H18 a12,12 0 0 1 12,12 V52 Z" fill="url(#rbb-plum)" stroke="#a23b8c" stroke-width="2"/><rect x="-38" y="-34" width="76" height="58" rx="18" fill="url(#rb-plum)" stroke="#a23b8c" stroke-width="2.5"/><rect x="-28" y="-22" width="56" height="28" rx="12" fill="#1e293b"/><circle cx="-12" cy="-8" r="5.5" fill="#67e8f9"/><circle cx="12" cy="-8" r="5.5" fill="#67e8f9"/><circle cx="-10.5" cy="-9.5" r="1.8" fill="#ffffff"/><circle cx="13.5" cy="-9.5" r="1.8" fill="#ffffff"/><path d="M-9,14 Q0,19 9,14" fill="none" stroke="#a23b8c" stroke-width="2.5" stroke-linecap="round"/></g>
+<text x="128" y="306" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" font-style="normal" fill="#0f766e" text-anchor="middle" >improver M<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+<text x="356" y="306" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" font-style="normal" fill="#86286f" text-anchor="middle" >improver M<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+<path d="M178,212 C210,168 274,168 300,206" fill="none" stroke="url(#selfedit)" stroke-width="5" stroke-linecap="round" marker-end="url(#ma23b8c)"/>
+<rect x="196" y="150" width="96" height="30" rx="15.0" fill="#ffffff" stroke="#e9d5a1" stroke-width="2"/>
+<text x="244.0" y="170.76" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" font-style="normal" fill="#7c4a03" text-anchor="middle" >self-edit</text>
+<g filter="url(#shs)"><path d="M88,334 H124 L138,348 V398 H88 Z" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/><path d="M124,334 V348 H138" fill="none" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/></g>
+<rect x="96" y="352" width="15.400000000000002" height="5" rx="2.5" fill="#60a5fa"/>
+<rect x="104" y="363" width="19.599999999999998" height="5" rx="2.5" fill="#f472b6"/>
+<rect x="104" y="374" width="11.200000000000001" height="5" rx="2.5" fill="#34d399"/>
+<g filter="url(#shs)"><path d="M316,334 H352 L366,348 V398 H316 Z" fill="#ffffff" stroke="#a23b8c" stroke-width="2.2" stroke-linejoin="round"/><path d="M352,334 V348 H366" fill="none" stroke="#a23b8c" stroke-width="2" stroke-linejoin="round"/></g>
+<rect x="324" y="352" width="15.400000000000002" height="5" rx="2.5" fill="#60a5fa"/>
+<rect x="332" y="363" width="19.599999999999998" height="5" rx="2.5" fill="#f472b6"/>
+<rect x="332" y="374" width="11.200000000000001" height="5" rx="2.5" fill="#34d399"/>
+<rect x="146" y="350" width="70" height="32" rx="16.0" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+<text x="181.0" y="372.48" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#0f766e" text-anchor="middle" >0.55</text>
+<rect x="374" y="350" width="70" height="32" rx="16.0" fill="#fae8f5" stroke="#a23b8c" stroke-width="2"/>
+<text x="409.0" y="372.48" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#86286f" text-anchor="middle" >0.84</text>
+<text x="242.0" y="428" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#78716c" text-anchor="middle" >score of the task agents each improver writes</text>
+<rect x="64" y="452" width="380" height="214" rx="14" fill="#ffffff" stroke="#efe2b8" stroke-width="2" filter="url(#shs)"/>
+<line x1="104" y1="613.5" x2="424" y2="613.5" stroke="#f1f5f9" stroke-width="2"/>
+<text x="96" y="619.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#94a3b8" text-anchor="end" >0.5</text>
+<line x1="104" y1="547.5" x2="424" y2="547.5" stroke="#f1f5f9" stroke-width="2"/>
+<text x="96" y="553.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#94a3b8" text-anchor="end" >0.7</text>
+<line x1="104" y1="481.5" x2="424" y2="481.5" stroke="#f1f5f9" stroke-width="2"/>
+<text x="96" y="487.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#94a3b8" text-anchor="end" >0.9</text>
+<line x1="150" y1="597.0" x2="370" y2="501.3" stroke="url(#selfedit)" stroke-width="5" stroke-linecap="round"/>
+<line x1="150" y1="597.0" x2="400" y2="597.0" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="150" cy="597.0" r="9" fill="#0d9488" stroke="#fff" stroke-width="3"/>
+<circle cx="370" cy="501.3" r="9" fill="#a23b8c" stroke="#fff" stroke-width="3"/>
+<path d="M396,501.3 h8 V597.0 h-8" fill="none" stroke="#b45309" stroke-width="2.5"/>
+<text x="424" y="549.15" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#b45309" text-anchor="middle" transform="rotate(-90 424 549.15)">gain kept</text>
+<text x="150" y="652" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#64748b" text-anchor="middle" >gen 0</text>
+<text x="370" y="652" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#64748b" text-anchor="middle" >gen 1</text>
+<text x="122" y="476" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" font-style="normal" fill="#94a3b8" text-anchor="start" >task-agent score</text>
+<g transform="translate(78,776) scale(1.0)" filter="url(#sh)"><path d="M-34,44 V34 a26,26 0 0 1 26,-26 H8 a26,26 0 0 1 26,26 V44 Z" fill="url(#pp-orange)" stroke="#ea580c" stroke-width="2.5"/><circle cx="0" cy="-16" r="21" fill="url(#pp-orange)" stroke="#ea580c" stroke-width="2.5"/><path d="M-21,-19 Q-18,-40 2,-38 Q20,-37 21,-19 Q12,-28 -4,-27 Q-14,-26 -21,-19 Z" fill="#ea580c"/><circle cx="28" cy="-32" r="14" fill="#ea580c" stroke="#ffffff" stroke-width="2.5"/><text x="28" y="-25.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">?</text></g>
+<g filter="url(#shs)"><rect x="132" y="700" width="308" height="150" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M133,752 L112,768 L133,776 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/><rect x="133.5" y="753" width="6" height="22" fill="#ffffff"/></g>
+<text x="150" y="742" font-family="'Times New Roman', Times, serif" font-size="23" font-weight="400" font-style="italic" fill="#1f2937" text-anchor="start" >Is M₁ better at improving,</text>
+<text x="150" y="773" font-family="'Times New Roman', Times, serif" font-size="23" font-weight="400" font-style="italic" fill="#1f2937" text-anchor="start" >or is it just keeping</text>
+<text x="150" y="804" font-family="'Times New Roman', Times, serif" font-size="23" font-weight="400" font-style="italic" fill="#1f2937" text-anchor="start" >its head start?</text>
+<rect x="482" y="24" width="712" height="852" rx="20" fill="#f0f6ff" stroke="#9cc3f5" stroke-width="2.5" stroke-dasharray="10 6"/>
+<path d="M483.5,82 V44 a18.5,18.5 0 0 1 18.5,-18.5 H1174 a18.5,18.5 0 0 1 18.5,18.5 V82 Z" fill="#dbe9fd"/>
+<line x1="483.5" y1="82" x2="1192.5" y2="82" stroke="#9cc3f5" stroke-width="2"/>
+<text x="838.0" y="63" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" font-style="normal" fill="#1e3a8a" text-anchor="middle" >Nested replay (ours)</text>
+<circle cx="520" cy="122" r="15" fill="#1e3a8a"/>
+<text x="520" y="128.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#ffffff" text-anchor="middle" >1</text>
+<text x="544" y="129" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" font-style="normal" fill="#1e3a8a" text-anchor="start" >Copy</text>
+<circle cx="700" cy="122" r="15" fill="#1e3a8a"/>
+<text x="700" y="128.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#ffffff" text-anchor="middle" >2</text>
+<text x="724" y="129" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" font-style="normal" fill="#1e3a8a" text-anchor="start" >Edit</text>
+<text x="772" y="129" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#475569" text-anchor="start" >(R runs each)</text>
+<circle cx="1020" cy="122" r="15" fill="#1e3a8a"/>
+<text x="1020" y="128.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#ffffff" text-anchor="middle" >3</text>
+<text x="1044" y="129" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" font-style="normal" fill="#1e3a8a" text-anchor="start" >Evaluate</text>
+<text x="586" y="292" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#334155" text-anchor="middle" >starting setup</text>
+<text x="586" y="314" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#64748b" text-anchor="middle" >(copied for each editor)</text>
+<g filter="url(#sh)"><path d="M504,342 h52 l12,-14 h56 a10,10 0 0 1 10,10 V560 a10,10 0 0 1 -10,10 H514 a10,10 0 0 1 -10,-10 Z" fill="url(#fold)" stroke="#d97706" stroke-width="2.5"/></g>
+<rect x="516" y="362" width="140" height="52" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="2" filter="url(#shs)"/>
+<g filter="url(#shs)"><path d="M524,370 H536 L550,384 V406 H524 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2" stroke-linejoin="round"/><path d="M536,370 V384 H550" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="558" y="384" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" font-style="normal" fill="#334155" text-anchor="start" >starting</text>
+<text x="558" y="401" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" font-style="normal" fill="#334155" text-anchor="start" >improver</text>
+<rect x="516" y="428" width="140" height="52" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="2" filter="url(#shs)"/>
+<g filter="url(#shs)"><path d="M524,436 H536 L550,450 V472 H524 Z" fill="#ffffff" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round"/><path d="M536,436 V450 H550" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="558" y="450" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" font-style="normal" fill="#334155" text-anchor="start" >task</text>
+<text x="558" y="467" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" font-style="normal" fill="#334155" text-anchor="start" >agent</text>
+<rect x="516" y="494" width="140" height="52" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="2" filter="url(#shs)"/>
+<g filter="url(#shs)"><path d="M524,502 H536 L550,516 V538 H524 Z" fill="#ffffff" stroke="#7c4a03" stroke-width="2.2" stroke-linejoin="round"/><path d="M536,502 V516 H550" fill="none" stroke="#7c4a03" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="558" y="516" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" font-style="normal" fill="#334155" text-anchor="start" >report</text>
+<path d="M668,430 C700,430 690,262 726,262" fill="none" stroke="url(#fork)" stroke-width="16" stroke-linecap="round"/>
+<path d="M668,500 C700,500 690,648 726,648" fill="none" stroke="url(#fork)" stroke-width="16" stroke-linecap="round"/>
+<path d="M722,248 L744,262 L722,276 Z" fill="#3b82f6"/>
+<path d="M722,634 L744,648 L722,662 Z" fill="#3b82f6"/>
+<g transform="translate(802,258) scale(0.95)" filter="url(#sh)"><line x1="0" y1="-46" x2="0" y2="-33" stroke="#0d9488" stroke-width="4"/><circle cx="0" cy="-50" r="7" fill="url(#rbb-teal)" stroke="#0d9488" stroke-width="2"/><rect x="-46" y="-14" width="10" height="26" rx="4" fill="url(#rbb-teal)"/><rect x="36" y="-14" width="10" height="26" rx="4" fill="url(#rbb-teal)"/><path d="M-30,52 V40 a12,12 0 0 1 12,-12 H18 a12,12 0 0 1 12,12 V52 Z" fill="url(#rbb-teal)" stroke="#0d9488" stroke-width="2"/><rect x="-38" y="-34" width="76" height="58" rx="18" fill="url(#rb-teal)" stroke="#0d9488" stroke-width="2.5"/><rect x="-28" y="-22" width="56" height="28" rx="12" fill="#1e293b"/><circle cx="-12" cy="-8" r="5.5" fill="#67e8f9"/><circle cx="12" cy="-8" r="5.5" fill="#67e8f9"/><circle cx="-10.5" cy="-9.5" r="1.8" fill="#ffffff"/><circle cx="13.5" cy="-9.5" r="1.8" fill="#ffffff"/><path d="M-9,14 Q0,19 9,14" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/></g>
+<g transform="translate(802,644) scale(0.95)" filter="url(#sh)"><line x1="0" y1="-46" x2="0" y2="-33" stroke="#a23b8c" stroke-width="4"/><circle cx="0" cy="-50" r="7" fill="url(#rbb-plum)" stroke="#a23b8c" stroke-width="2"/><rect x="-46" y="-14" width="10" height="26" rx="4" fill="url(#rbb-plum)"/><rect x="36" y="-14" width="10" height="26" rx="4" fill="url(#rbb-plum)"/><path d="M-30,52 V40 a12,12 0 0 1 12,-12 H18 a12,12 0 0 1 12,12 V52 Z" fill="url(#rbb-plum)" stroke="#a23b8c" stroke-width="2"/><rect x="-38" y="-34" width="76" height="58" rx="18" fill="url(#rb-plum)" stroke="#a23b8c" stroke-width="2.5"/><rect x="-28" y="-22" width="56" height="28" rx="12" fill="#1e293b"/><circle cx="-12" cy="-8" r="5.5" fill="#67e8f9"/><circle cx="12" cy="-8" r="5.5" fill="#67e8f9"/><circle cx="-10.5" cy="-9.5" r="1.8" fill="#ffffff"/><circle cx="13.5" cy="-9.5" r="1.8" fill="#ffffff"/><path d="M-9,14 Q0,19 9,14" fill="none" stroke="#a23b8c" stroke-width="2.5" stroke-linecap="round"/></g>
+<text x="796" y="334" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#0f766e" text-anchor="middle" >original</text>
+<text x="796" y="356" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#0f766e" text-anchor="middle" >editor M<tspan baseline-shift="sub" font-size="72%">0</tspan></text>
+<text x="796" y="720" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#86286f" text-anchor="middle" >updated</text>
+<text x="796" y="742" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#86286f" text-anchor="middle" >editor M<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+<rect x="838" y="184" width="50" height="26" rx="13.0" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="863.0" y="202.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#0f766e" text-anchor="middle" >× R</text>
+<g filter="url(#shs)"><path d="M898,192 H924 L938,206 V242 H898 Z" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/><path d="M924,192 V206 H938" fill="none" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/></g>
+<rect x="906" y="210" width="9.9" height="5" rx="2.5" fill="#60a5fa"/>
+<rect x="914" y="221" width="12.6" height="5" rx="2.5" fill="#f472b6"/>
+<g filter="url(#shs)"><path d="M898,266 H924 L938,280 V316 H898 Z" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/><path d="M924,266 V280 H938" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/></g>
+<rect x="906" y="284" width="9.9" height="5" rx="2.5" fill="#cbd5e1"/>
+<rect x="906" y="295" width="12.6" height="5" rx="2.5" fill="#cbd5e1"/>
+<path d="M846,248 C868,248 872,217 892,217" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round" marker-end="url(#m0d9488)" opacity="1"/>
+<path d="M846,268 C868,268 872,291 892,291" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#m0d9488)" opacity="1"/>
+<text x="918" y="184" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#0f766e" text-anchor="middle" >edited</text>
+<text x="918" y="336" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#64748b" text-anchor="middle" >unchanged</text>
+<rect x="838" y="570" width="50" height="26" rx="13.0" fill="#ffffff" stroke="#a23b8c" stroke-width="2"/>
+<text x="863.0" y="588.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#86286f" text-anchor="middle" >× R</text>
+<g filter="url(#shs)"><path d="M898,578 H924 L938,592 V628 H898 Z" fill="#ffffff" stroke="#a23b8c" stroke-width="2.2" stroke-linejoin="round"/><path d="M924,578 V592 H938" fill="none" stroke="#a23b8c" stroke-width="2" stroke-linejoin="round"/></g>
+<rect x="906" y="596" width="9.9" height="5" rx="2.5" fill="#60a5fa"/>
+<rect x="914" y="607" width="12.6" height="5" rx="2.5" fill="#f472b6"/>
+<g filter="url(#shs)"><path d="M898,652 H924 L938,666 V702 H898 Z" fill="#ffffff" stroke="#a23b8c" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/><path d="M924,652 V666 H938" fill="none" stroke="#a23b8c" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/></g>
+<rect x="906" y="670" width="9.9" height="5" rx="2.5" fill="#cbd5e1"/>
+<rect x="906" y="681" width="12.6" height="5" rx="2.5" fill="#cbd5e1"/>
+<path d="M846,634 C868,634 872,603 892,603" fill="none" stroke="#a23b8c" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ma23b8c)" opacity="1"/>
+<path d="M846,654 C868,654 872,677 892,677" fill="none" stroke="#a23b8c" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#ma23b8c)" opacity="1"/>
+<text x="918" y="570" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#86286f" text-anchor="middle" >edited</text>
+<text x="918" y="722" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#64748b" text-anchor="middle" >unchanged</text>
+<g filter="url(#sh)"><rect x="1046" y="316" width="128" height="196" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/><rect x="1084.0" y="304" width="52" height="24" rx="7" fill="#64748b"/><rect x="1098.0" y="310" width="24" height="8" rx="3" fill="#e2e8f0"/></g>
+<polyline points="1062,350.0 1068,356.0 1079,344.0" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1088" y="347.0" width="61.2" height="6" rx="3" fill="#cbd5e1"/>
+<polyline points="1062,381.2 1068,387.2 1079,375.2" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1088" y="378.2" width="47.599999999999994" height="6" rx="3" fill="#cbd5e1"/>
+<polyline points="1062,412.4 1068,418.4 1079,406.4" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1088" y="409.4" width="54.400000000000006" height="6" rx="3" fill="#cbd5e1"/>
+<polyline points="1062,443.6 1068,449.6 1079,437.6" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1088" y="440.6" width="40.8" height="6" rx="3" fill="#cbd5e1"/>
+<polyline points="1062,474.8 1068,480.8 1079,468.8" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1088" y="471.8" width="51.0" height="6" rx="3" fill="#cbd5e1"/>
+<text x="1110" y="540" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" font-style="normal" fill="#334155" text-anchor="middle" >same task states</text>
+<text x="1110" y="561" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#64748b" text-anchor="middle" >score of the task agents</text>
+<path d="M942,217 C992,217 992,372 1038,372" fill="none" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round" marker-end="url(#m0d9488)" opacity="1"/>
+<path d="M942,291 C992,291 992,398 1038,398" fill="none" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#m0d9488)" opacity="1"/>
+<path d="M942,603 C992,603 992,430 1038,430" fill="none" stroke="#a23b8c" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ma23b8c)" opacity="1"/>
+<path d="M942,677 C992,677 992,456 1038,456" fill="none" stroke="#a23b8c" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#ma23b8c)" opacity="1"/>
+<path d="M1110,574 V606" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" marker-end="url(#m1e3a8a)" opacity="1"/>
+<circle cx="1062" cy="640" r="15" fill="#1e3a8a"/>
+<text x="1062" y="646.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#ffffff" text-anchor="middle" >4</text>
+<text x="1086" y="647" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" font-style="normal" fill="#1e3a8a" text-anchor="start" >Compare</text>
+<rect x="1044" y="668" width="134" height="122" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="2" filter="url(#shs)"/>
+<text x="1111" y="718" font-family="'Times New Roman', Times, serif" font-size="38" font-weight="700" font-style="normal" fill="#1e3a8a" text-anchor="middle" >Δ</text>
+<polyline points="1101,688 1111,680 1121,688" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1111" y="746" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" font-style="normal" fill="#475569" text-anchor="middle" >M₁ minus M₀,</text>
+<text x="1111" y="762" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" font-style="normal" fill="#475569" text-anchor="middle" >averaged over</text>
+<text x="1111" y="778" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" font-style="normal" fill="#475569" text-anchor="middle" >setups</text>
+<text x="504" y="796" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" font-style="italic" fill="#475569" text-anchor="start" >Both editors revise copies of the same starting</text>
+<text x="504" y="817" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" font-style="italic" fill="#475569" text-anchor="start" >improver; the task agents that follow are</text>
+<text x="504" y="838" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" font-style="italic" fill="#475569" text-anchor="start" >scored on the same tasks.</text>
+<rect x="1216" y="24" width="360" height="852" rx="20" fill="#f0fdf4" stroke="#93dfac" stroke-width="2.5" stroke-dasharray="10 6"/>
+<path d="M1217.5,82 V44 a18.5,18.5 0 0 1 18.5,-18.5 H1556 a18.5,18.5 0 0 1 18.5,18.5 V82 Z" fill="#d5f5df"/>
+<line x1="1217.5" y1="82" x2="1574.5" y2="82" stroke="#93dfac" stroke-width="2"/>
+<text x="1396.0" y="63" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" font-style="normal" fill="#166534" text-anchor="middle" >What it reveals</text>
+<text x="1396.0" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" font-style="normal" fill="#14532d" text-anchor="middle" >Gap between successors</text>
+<text x="1396.0" y="142" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#64748b" text-anchor="middle" >MiMo-V2.5, four evaluation tasks</text>
+<rect x="1236" y="154" width="320" height="300" rx="14" fill="#ffffff" stroke="#c6ecd2" stroke-width="2" filter="url(#shs)"/>
+<rect x="1270" y="201.83" width="96" height="202.17" rx="8" fill="url(#bar1)"/>
+<rect x="1424" y="382.61" width="96" height="21.39" rx="6" fill="url(#bar2)"/>
+<line x1="1252" y1="199.07000000000002" x2="1540" y2="199.07000000000002" stroke="#b45309" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="1540" y="189.07000000000002" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#b45309" text-anchor="end" >head start 0.297</text>
+<text x="1318" y="241.83" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" fill="#ffffff" text-anchor="middle" >0.293</text>
+<text x="1472" y="370.61" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" fill="#1e40af" text-anchor="middle" >0.031</text>
+<line x1="1252" y1="404" x2="1540" y2="404" stroke="#94a3b8" stroke-width="2"/>
+<text x="1318" y="428" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#334155" text-anchor="middle" >each edits itself</text>
+<text x="1472" y="428" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#334155" text-anchor="middle" >same start</text>
+<rect x="1236" y="478" width="320" height="112" rx="14" fill="#ffffff" stroke="#c6ecd2" stroke-width="2" filter="url(#shs)"/>
+<circle cx="1278" cy="534" r="27" fill="url(#fi-teal)" stroke="#0d9488" stroke-width="2"/>
+<text x="1278" y="541" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" fill="#0f766e" text-anchor="middle" >≈</text>
+<text x="1316" y="514" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >On MiMo-V2.5, inheritance</text>
+<text x="1316" y="535" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >accounts for almost all of</text>
+<text x="1316" y="556" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >the gap between lineages.</text>
+<rect x="1236" y="606" width="320" height="112" rx="14" fill="#ffffff" stroke="#c6ecd2" stroke-width="2" filter="url(#shs)"/>
+<circle cx="1278" cy="662" r="27" fill="url(#fi-plum)" stroke="#a23b8c" stroke-width="2"/>
+<text x="1278" y="667" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#86286f" text-anchor="middle" >1/101</text>
+<text x="1316" y="642" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >Given a copy of itself, the</text>
+<text x="1316" y="663" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >updated improver changed it</text>
+<text x="1316" y="684" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >in 1 of 101 runs.</text>
+<rect x="1236" y="734" width="320" height="112" rx="14" fill="#ffffff" stroke="#c6ecd2" stroke-width="2" filter="url(#shs)"/>
+<circle cx="1278" cy="790" r="27" fill="url(#fi-blue)" stroke="#2563eb" stroke-width="2"/>
+<text x="1278" y="797" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" fill="#1e3a8a" text-anchor="middle" >✎</text>
+<text x="1316" y="770" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >On two more models, asking the</text>
+<text x="1316" y="791" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >original to revise closes most</text>
+<text x="1316" y="812" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" font-style="normal" fill="#1f2937" text-anchor="start" >of the gap.</text>
+<path d="M442,410 L472,410 L500,450 L472,490 L442,490 L470,450 Z" fill="url(#chev1)" filter="url(#sh)"/>
+<path d="M1176,410 L1206,410 L1234,450 L1206,490 L1176,490 L1204,450 Z" fill="url(#chev2)" filter="url(#sh)"/>
+</svg>

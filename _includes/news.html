@@ -1,0 +1,35 @@
+{% comment %}
+  dated news items from /_data/news.yaml, newest first: date, text, then
+  [Label] links from the item's "links" (e.g. [Paper] [Blog]).
+  parameters:
+    limit: max number of items to show (default: all)
+{% endcomment %}
+
+{% assign emptyarray = "" | split: "," %}
+{% assign news = site.data.news
+  | default: emptyarray
+  | sort: "date"
+  | reverse
+%}
+{% assign limit = include.limit | default: news.size %}
+
+<ul class="news">
+  {% for item in news limit: limit %}
+    <li class="news-item">
+      <time
+        class="news-date"
+        datetime="{{ item.date | date: "%Y-%m-%d" }}"
+      >
+        {{- item.date | date: "%b %-d, %Y" -}}
+      </time>
+      <span class="news-text">
+        {{- item.text | markdownify | remove: "<p>" | remove: "</p>" | strip -}}
+        {%- for news_link in item.links %}
+          <span class="news-link">[<a href="{{ news_link[1] | relative_url | xml_escape }}">{{ news_link[0] }}</a>]</span>
+        {%- endfor -%}
+      </span>
+    </li>
+  {% else %}
+    <li class="news-item">No news yet.</li>
+  {% endfor %}
+</ul>

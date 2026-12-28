@@ -1,0 +1,94 @@
+# site properties and page defaults
+# Leave the site title blank when the group has no name.
+title: ""
+# subtitle: "[University or Institution]" # optional: shown next to the group name
+description: An independent research group of high school and undergraduate students interested in understanding how artificial intelligence works.
+
+# no background images in the header or footer: plain white, minimalist
+header:
+footer:
+# true/false forces dark/light; "auto" follows the visitor's light/dark mode
+header-dark: auto
+footer-dark: auto
+
+proofer: false
+
+# site social media and other links (shown as icons in the footer)
+# for available link types, see /_data/types.yaml
+links:
+  email: edisonly2200@gmail.com # shown in the footer, on Home ("Get involved") and on Join Us
+  # github: your-github-org
+  # bluesky: your-handle.bsky.social
+  # linkedin: your-page
+  # youtube: your-channel
+
+### jekyll settings
+
+# post dates and URLs use this time zone, wherever the site is built
+timezone: America/New_York
+
+# front matter defaults
+defaults:
+  # all markdown files
+  - scope:
+      path: ""
+    values:
+      layout: default
+  # markdown files in /_members
+  - scope:
+      type: "members"
+    values:
+      layout: member
+  # markdown files in /_posts
+  - scope:
+      type: "posts"
+    values:
+      layout: post
+
+collections:
+  # generate page for each member
+  members:
+    output: true
+  # generate page for each post
+  posts:
+    output: true
+
+# jekyll plugins
+plugins:
+  - jekyll-spaceship
+  - jekyll-sitemap
+  - jekyll-redirect-from
+  - jekyll-feed
+  - jekyll-last-modified-at
+
+# code block syntax highlighting
+highlighter: rouge
+
+# jekyll theme
+theme: null
+
+# sass settings
+sass:
+  sass_dir: _styles
+
+# force jekyll to include certain files/folders
+include:
+  - _styles
+  - _scripts
+
+# force jekyll to exclude certain files/folders
+exclude:
+  - README.md
+  - LICENSE.md
+  - CITATION.cff
+  - ML-blog-illustrated # original blog bundle, includes private notes
+
+# configure jekyll spaceship
+jekyll-spaceship:
+  mathjax-processor:
+    src:
+      - https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js
+    config:
+      options:
+        # illustrated posts have no math, and their dollar amounts are not formulas
+        ignoreHtmlClass: mathjax_ignore|mlnote
